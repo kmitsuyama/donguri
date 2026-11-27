@@ -2,36 +2,111 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#161527">
-<title>WEBゲーム | DONGURI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101629">
+<meta name="description" content="スマホでもパソコンでも遊べる、レトロ風ブラウザゲーム10作品。">
+<title>WEBゲームセンター | DONGURI</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--ink:#f5f1e9;--soft:#bac8dd;--gold:#ffe4a4}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(circle at 50% 12%,#4b345e,#1a1833 56%,#111324);color:#fff3da}
-main{width:min(94%,480px);padding:28px 18px 35px;text-align:center}
-.eyebrow{font-size:12px;letter-spacing:.25em;font-weight:800;color:#e4bb8b}
-h1{font-size:clamp(27px,8vw,39px);margin:8px 0 5px}
-p{color:#d9cedf;line-height:1.7}
-a{display:block;padding:23px 18px;background:linear-gradient(155deg,#3b294f,#282943);border:2px solid #cf9a60;border-radius:18px;color:#fff5df;text-decoration:none;box-shadow:0 14px 32px #08071480}
-a:focus-visible{outline:3px solid #ffe5a1;outline-offset:3px}
-.name{display:block;font-size:32px;font-weight:1000;font-family:Georgia,serif;color:#ffe0a6;text-shadow:2px 3px #7a3950}
-.subtitle{display:block;margin-top:8px;font-size:14px;color:#e4cddb}
-.play{display:inline-block;margin-top:14px;padding:9px 26px;border-radius:999px;background:#f4c884;color:#402845;font-weight:900}
-footer{margin-top:22px;font-size:12px;color:#b7aabd}
+html{background:#101629}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 48% -15%,#354969 0%,#171f38 38%,#101629 75%);color:var(--ink)}
+.wrapper{max-width:1030px;margin:0 auto;padding:clamp(24px,6vw,52px) 18px 50px}
+.header{text-align:center;margin:0 auto 29px}
+.eyebrow{margin:0;color:#e7c48e;font-size:12px;font-weight:900;letter-spacing:.25em}
+h1{font-size:clamp(29px,7vw,46px);line-height:1.25;margin:9px 0 9px;letter-spacing:.04em}
+.subtitle{font-size:clamp(13px,3.6vw,16px);line-height:1.7;color:var(--soft);margin:0}
+.counter{display:inline-block;margin-top:15px;border:1px solid #65789c;background:#20304dbd;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:800;color:#fae3af}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.game-card{display:flex;flex-direction:column;min-height:218px;padding:20px;border:1px solid #627493;border-radius:19px;background:linear-gradient(142deg,#283a5a 0%,#1b2a44 60%,#1b223a 100%);box-shadow:0 9px 21px #060b1a70;color:var(--ink);text-decoration:none;transition:transform .12s,border-color .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.game-card:hover{transform:translateY(-2px);border-color:#e8c98e;box-shadow:0 13px 28px #02071280}
+.game-card:active{transform:translateY(1px)}
+.game-card:focus-visible{outline:3px solid #fff0ac;outline-offset:4px}
+.game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.game-icon{font-size:31px;line-height:1.1}
+.game-genre{font-size:11px;font-weight:800;color:#dde6f7;background:#3c507078;border:1px solid #657993;border-radius:999px;padding:5px 9px;white-space:nowrap}
+h2{font-size:clamp(21px,5.1vw,25px);margin:15px 0 7px;line-height:1.23;overflow-wrap:anywhere}
+.game-description{margin:0 0 15px;color:#cad4e5;line-height:1.65;font-size:13px;flex:1}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.version{font-size:12px;color:#b8cbe4;font-weight:750}
+.play{font-size:14px;color:#282f47;background:#f4d59d;border-radius:999px;padding:8px 12px;font-weight:900}
+.play span{font-size:17px;margin-left:3px}
+footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-height:1.8}
+@media(max-width:480px){.wrapper{padding:22px 13px 30px}.header{margin-bottom:20px}.grid{gap:11px}.game-card{min-height:172px;padding:17px 18px}.game-icon{font-size:27px}h2{margin:11px 0 5px}.game-description{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<div class="eyebrow">RETRO WEB GAMES</div>
-<h1>WEBゲームセンター</h1>
-<p>スマホでもパソコンでも遊べるブラウザゲーム</p>
-<a href="./circus/" aria-label="CIRCUS! バルーン・ショーで遊ぶ">
-<span class="name">🎪 CIRCUS!</span>
-<span class="subtitle">バルーン・ショー · v1.2.3</span>
-<span class="play">▶ ゲームをスタート</span>
+<main class="wrapper">
+<header class="header">
+<p class="eyebrow">DONGURI · RETRO WEB GAMES</p>
+<h1>🎮 WEBゲームセンター</h1>
+<p class="subtitle">スマホでもパソコンでも、ブラウザからすぐ遊べます。</p>
+<span class="counter">全10作品 · 公開中</span>
+</header>
+<section class="grid" aria-label="ゲーム一覧">
+<a class="game-card" href="./circus/" aria-label="CIRCUS! v1.2.3 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🎪</span><span class="game-genre">アクション</span></div>
+  <h2>CIRCUS!</h2>
+  <p class="game-description">シーソーでピエロを飛ばして、風船を割ろう。</p>
+  <div class="game-bottom"><span class="version">v1.2.3</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
 </a>
-<footer>今後ほかのゲームも追加できます。</footer>
+<a class="game-card" href="./headon/" aria-label="HEAD ON v1.3 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🚗</span><span class="game-genre">カーアクション</span></div>
+  <h2>HEAD ON</h2>
+  <p class="game-description">ドットを集めて、逆走する敵車をかわそう。</p>
+  <div class="game-bottom"><span class="version">v1.3</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./pong/" aria-label="PONG! v1.1.2 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🏓</span><span class="game-genre">対戦</span></div>
+  <h2>PONG!</h2>
+  <p class="game-description">懐かしのピンポン対決。CPU戦・2人対戦に対応。</p>
+  <div class="game-bottom"><span class="version">v1.1.2</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./number-ball/" aria-label="NUMBER BALL v1.3.2 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🔢</span><span class="game-genre">アクション</span></div>
+  <h2>NUMBER BALL</h2>
+  <p class="game-description">ボールを操作して、1から9まで順番に集めよう。</p>
+  <div class="game-bottom"><span class="version">v1.3.2</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./sokoban/" aria-label="倉庫番 v1.0.1 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">📦</span><span class="game-genre">パズル</span></div>
+  <h2>倉庫番</h2>
+  <p class="game-description">荷物を押して、すべての目的地へ運ぼう。</p>
+  <div class="game-bottom"><span class="version">v1.0.1</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./sokoban2/" aria-label="倉庫番2 v1.2.1 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🧩</span><span class="game-genre">パズル</span></div>
+  <h2>倉庫番2</h2>
+  <p class="game-description">さらに手ごわい倉庫番。じっくり考えて攻略。</p>
+  <div class="game-bottom"><span class="version">v1.2.1</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./kage-tori/" aria-label="KAGE TORI v1.0 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">💡</span><span class="game-genre">陣取り</span></div>
+  <h2>KAGE TORI</h2>
+  <p class="game-description">光と影を利用した、ひと味違う陣取りゲーム。</p>
+  <div class="game-bottom"><span class="version">v1.0</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./gururi/" aria-label="GURURI v1.2 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🔲</span><span class="game-genre">陣取り</span></div>
+  <h2>GURURI</h2>
+  <p class="game-description">線で囲んで自分の陣地を増やすゲーム。</p>
+  <div class="game-bottom"><span class="version">v1.2</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./sky-blaze/" aria-label="SKY BLAZE v1.6.1 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🚀</span><span class="game-genre">シューティング</span></div>
+  <h2>SKY BLAZE</h2>
+  <p class="game-description">全4ステージ。ボスを倒して進む縦スクロールSTG。</p>
+  <div class="game-bottom"><span class="version">v1.6.1</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+<a class="game-card" href="./digital-invader/" aria-label="DIGITAL INVADER v1.1 を遊ぶ">
+  <div class="game-head"><span class="game-icon" aria-hidden="true">🕹️</span><span class="game-genre">ゲーム電卓</span></div>
+  <h2>DIGITAL INVADER</h2>
+  <p class="game-description">数字を合わせて撃ち落とす、懐かしの電卓ゲーム。</p>
+  <div class="game-bottom"><span class="version">v1.1</span><span class="play" aria-hidden="true">あそぶ <span>›</span></span></div>
+</a>
+</section>
+<footer>ゲームを選ぶとプレイ画面が開きます。<br>インストール不要・ブラウザでプレイできます。</footer>
 </main>
 </body>
 </html>
