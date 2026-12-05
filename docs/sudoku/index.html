@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111d31">
+<title>SUDOKU v1.0｜5問の数独パズル - IC LAND ミツヤマ３</title>
+<meta name="description" content="5問の数独（ナンプレ）を無料で遊べるブラウザゲーム。入門から達人までの固定問題、メモ・ヒント・途中保存に対応。IC LAND ミツヤマ３ 第11作。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kmitsuyama.github.io/donguri/sudoku/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="IC LAND ミツヤマ３">
+<meta property="og:title" content="SUDOKU｜数独・5問のナンプレ">
+<meta property="og:description" content="入門から達人まで全5問。スマホでも楽しめる無料数独パズル。">
+<meta property="og:url" content="https://kmitsuyama.github.io/donguri/sudoku/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:dark;--bg:#10192b;--navy:#162840;--edge:#627a97;--gold:#f3d796;--text:#f7f2e8;--muted:#b6c6db;--paper:#f2f2eb;--grid:#adb7ba;--strong:#354c60;--cyan:#5ae0ed;--orange:#f4b38a}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 46% -18%,#436077 0,#1a3049 35%,#10192b 78%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffe6a5;outline-offset:3px}button:disabled{cursor:default;opacity:.42}
+.shell{width:min(100%,510px);margin:0 auto;padding:10px 13px max(19px,env(safe-area-inset-bottom))}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.back{color:#cfdeed;text-decoration:none;font-size:11px;font-weight:850;border:1px solid #6886a2;border-radius:9px;padding:8px 10px;background:#172d43}.edition{font-size:10px;font-weight:900;color:#f4dfb5;letter-spacing:.13em}
+.titleline{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:0 0 10px;text-align:center}h1{font-size:clamp(28px,7.5vw,40px);letter-spacing:.13em;margin:0;color:var(--gold);font-family:Georgia,serif;text-shadow:0 2px 12px #0008;line-height:1.2}.jp{font-weight:950;font-size:14px;color:#d6e8ef;letter-spacing:.16em}
+.puzzles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}.puzzle-btn{min-width:0;min-height:52px;border-radius:10px;border:1px solid #5e768f;background:linear-gradient(#29415b,#1b2d44);color:#d6e4f3;padding:6px 2px 5px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.puzzle-btn.active{background:linear-gradient(#ffe7b0,#edc37d);border-color:#fff0d2;color:#263a4d;box-shadow:inset 0 1px #fff7dd,0 2px 11px #f4c96a30}.puzzle-btn .pnum{font:900 17px/1 system-ui}.puzzle-btn .difficulty{font-size:10px;font-weight:850;white-space:nowrap}.puzzle-btn.done:not(.active) .pnum::after{content:'✓';font-size:9px;color:#83f1c7;margin-left:2px}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;padding:8px 10px;background:#14273c;border:1px solid #436780;border-radius:11px;font-variant-numeric:tabular-nums}.stat{display:flex;flex-direction:column;gap:2px;align-items:center;min-width:0}.stat small{font-size:9px;font-weight:850;letter-spacing:.07em;color:#abbfd1}.stat strong{font-size:15px;line-height:1.2;color:#fff0bc}.progress-track{height:4px;border-radius:100px;overflow:hidden;background:#3e5c6e;margin:-3px 4px 9px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#61cbdc,#f3d38a);transition:width .2s}
+.board-area{width:min(100%,440px);aspect-ratio:1;margin:0 auto;position:relative;border-radius:10px;box-shadow:0 0 0 3px #243f51,0 8px 28px #040d1a80;background:var(--paper)}.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));width:100%;height:100%;padding:3px;border-radius:9px;overflow:hidden;gap:0}.cell{border:0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);border-radius:0;background:#f4f2eb;color:#24587c;font-weight:850;font-size:clamp(17px,5.7vw,28px);line-height:1;display:grid;place-items:center;position:relative;padding:0;min-width:0;min-height:0;font-variant-numeric:tabular-nums}.cell[data-col="2"],.cell[data-col="5"]{border-right:3px solid var(--strong)}.cell[data-row="2"],.cell[data-row="5"]{border-bottom:3px solid var(--strong)}.cell[data-col="8"]{border-right:none}.cell[data-row="8"]{border-bottom:none}.cell.given{font-weight:950;color:#243547;background:#eae9e3}.cell.related:not(.selected){background:#dce9eb}.cell.given.related:not(.selected){background:#d8e3e5}.cell.equal:not(.selected){background:#c2e1eb;color:#17628a}.cell.selected{background:#8cc6d6;color:#143c55;box-shadow:inset 0 0 0 2px #28748d;z-index:2}.cell.conflict{background:#ffdbcb!important;color:#aa3e30!important}.cell.wrong{background:#ffb9af!important;color:#942618!important;box-shadow:inset 0 0 0 2px #bf513e}.cell:focus-visible{z-index:3;outline:3px solid #d7a04b;outline-offset:-4px}
+.candidates{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);height:95%;width:95%;place-items:center;color:#57778b;font-size:clamp(7px,2.1vw,11px);line-height:1;font-weight:800}.candidates i{font-style:normal}.selected .candidates{color:#1b4c66}.related .candidates{color:#47677a}
+.win-overlay{position:absolute;inset:3px;border-radius:7px;background:#0c213eea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;text-align:center;padding:15px;z-index:5}.win-overlay[hidden]{display:none}.trophy{font-size:42px}.win-overlay h2{font-size:clamp(23px,6vw,31px);color:#ffe4a7;margin:0}.win-overlay p{margin:0;font-size:13px;line-height:1.6;color:#ebf3fc}.win-overlay button{min-height:42px;padding:9px 25px;border:0;border-radius:10px;background:var(--gold);color:#223447;font-weight:950}.win-overlay .sub-close{background:#273e57;color:#ecf7ff;border:1px solid #8399b1;padding:7px 16px;min-height:32px;font-size:11px}
+.status-text{min-height:25px;display:flex;align-items:center;justify-content:center;text-align:center;color:#c7d8e4;font-size:11px;font-weight:800;padding-top:6px}.status-text.notice{color:#ffe0a2}.status-text.warn{color:#ffc7b7}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:7px 0 10px}.num{min-height:51px;border-radius:11px;background:linear-gradient(#eaf4f4,#bfd5dd);border:1px solid #fff8ee;box-shadow:0 3px 0 #5f7383;color:#1b3d59;font-size:24px;font-weight:950}.num:active{transform:translateY(2px);box-shadow:0 1px 0 #5f7383}.num.erase{background:linear-gradient(#3c5872,#29415e);color:#f8ebd7;border:1px solid #7794a9;font-size:23px}.num.selected-digit{background:linear-gradient(#ffeebc,#edc981);color:#473e32}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}.action{min-height:46px;border:1px solid #64849c;background:linear-gradient(#294b66,#1d344c);color:#edf7ff;border-radius:10px;font-size:11px;font-weight:900;padding:7px 2px}.action.notes-on{background:linear-gradient(#f7ddab,#e9b86c);color:#302d35;border-color:#fbecc8}.action .mini{display:block;font-size:9px;line-height:1.3;font-weight:750;margin-top:2px;color:inherit;opacity:.83}.secondary-row{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:8px 2px 0}.reset{padding:6px 9px;border-radius:7px;border:1px solid #607a94;background:#152d43;color:#cddfeb;font-size:11px;font-weight:800}.help{color:#c9d5e5;font-size:11px;text-decoration:underline;text-underline-offset:3px}details{font-size:11px;color:#c9d9e6;line-height:1.6;margin:7px 2px 0}details[open]{padding:10px;border:1px solid #496881;background:#172a40;border-radius:10px}details summary{cursor:pointer;font-weight:900;color:#f6deb1;list-style:none}details summary::-webkit-details-marker{display:none}details p{margin:8px 0 0}.foot{text-align:center;margin:11px 0 0;color:#92b4c7;font-size:10px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-height:740px){.shell{padding-top:6px}.mast{margin-bottom:3px}.titleline{margin-bottom:6px}.puzzles{margin-bottom:6px}.puzzle-btn{min-height:44px}.stats{padding:5px 9px;margin-bottom:6px}.board-area{width:min(100%,440px,max(250px,calc(100dvh - 312px)))}.keys{margin:5px 0 7px;gap:5px}.num{min-height:44px}.actions{gap:5px}.action{min-height:41px}.foot{margin-top:8px}}
+@media(max-width:360px){.shell{padding:8px 9px max(16px,env(safe-area-inset-bottom))}.puzzles{gap:3px}.puzzle-btn .difficulty{font-size:9px}.keys{gap:5px}.num{min-height:46px;font-size:21px}.actions{gap:5px}.action{font-size:10px}.stats .stat strong{font-size:13px}.board-area{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <div class="mast"><a href="../" class="back" aria-label="IC LAND ミツヤマ３のゲーム一覧へ戻る">‹ ゲーム一覧に戻る</a><span class="edition">IC LAND · GAME 11</span></div>
+ <div class="titleline"><h1>SUDOKU</h1><span class="jp">数独</span></div>
+ <nav class="puzzles" id="puzzleTabs" aria-label="5つの問題を選択"></nav>
+ <div class="stats" aria-label="現在のゲームの状況">
+  <div class="stat"><small>問題</small><strong id="problemLabel">01 / 05</strong></div>
+  <div class="stat"><small>入力済み</small><strong id="filledCount">0 / 81</strong></div>
+  <div class="stat"><small>タイム</small><strong id="clock">00:00</strong></div>
+  <div class="stat"><small>ヒント</small><strong id="hintsCount">3 回</strong></div>
+ </div>
+ <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+ <div class="board-area" id="boardArea">
+  <div id="board" class="board" role="group" aria-label="数独の9行9列の盤面"></div>
+  <div class="win-overlay" id="winOverlay" hidden>
+   <div class="trophy">🏆</div><h2>おめでとう！</h2><p id="winMessage">クリア！</p>
+   <button id="nextProblem" type="button">次の問題へ ›</button><button id="closeWin" class="sub-close" type="button">完成した盤面を見る</button>
+  </div>
+ </div>
+ <div id="status" class="status-text" role="status" aria-live="polite">空いているマスを選び、数字を入力してください。</div>
+ <div class="keys" id="numberKeys" aria-label="数字を入力"></div>
+ <div class="actions">
+  <button type="button" id="notesButton" class="action" aria-pressed="false">✎ メモ<span class="mini">OFF</span></button>
+  <button type="button" id="undoButton" class="action">↶ 戻す<span class="mini">1手</span></button>
+  <button type="button" id="checkButton" class="action">✓ チェック<span class="mini">間違い確認</span></button>
+  <button type="button" id="hintButton" class="action">✦ ヒント<span class="mini">あと3回</span></button>
+ </div>
+ <div class="secondary-row"><button id="resetButton" class="reset" type="button">↻ この問題を最初から</button><span class="help">進み具合は自動保存されます</span></div>
+ <details><summary>？ 数独のルールと操作方法を見る</summary><p>たて9列・よこ9行・3×3の各ブロックに、それぞれ1〜9の数字を重複なく入れてください。最初からある黒い数字は変更できません。マスをタップして数字を入力します。「✎ メモ」をONにすると候補の数字を書き込めます。「✓ チェック」は間違えた数字を赤く表示します。ヒントは各問題3回まで使えます。キーボードの矢印キー・数字キー・Backspaceにも対応しています。</p></details>
+ <p class="foot">SUDOKU v1.0 · 5つの固定問題 · IC LAND ミツヤマ３</p>
+</main>
+<script>
+(()=>{'use strict';
+const PUZZLES=[{"id":1,"name":"入門","clues":"010000236709002040063140090026000480051080902470060310047900603635400009890306174","solution":"514897236789632541263145798926513487351784962478269315147928653635471829892356174","count":44},{"id":2,"name":"初級","clues":"000010000310094008405072006529708001007106000041920800980300100003001982004200063","solution":"278613495316594278495872316529738641837146529641925837982367154763451982154289763","count":38},{"id":3,"name":"中級","clues":"230048005070390410800005000168007040040001000000023001020830006601070084000506009","solution":"239148675576392418814765932168957243342681597795423861927834156651279384483516729","count":34},{"id":4,"name":"上級","clues":"036100920800000430007000000600000703100307685740000000010400300000905204070860000","solution":"436158927851729436927634851685291743192347685743586192519472368368915274274863519","count":30},{"id":5,"name":"達人","clues":"000000000001509700950020018000901630000036004000480000000003001809000000320008070","solution":"732814965481569723956327418248951637195736284673482159567243891819675342324198576","count":26}];
+const STORAGE_KEY='icland_sudoku_v1';
+const $=id=>document.getElementById(id);
+const board=$('board');
+const peers=Array.from({length:81},(_,i)=>{const r=Math.floor(i/9),c=i%9,out=new Set();for(let j=0;j<9;j++){out.add(r*9+j);out.add(j*9+c)}for(let rr=0;rr<3;rr++)for(let cc=0;cc<3;cc++)out.add((Math.floor(r/3)*3+rr)*9+Math.floor(c/3)*3+cc);out.delete(i);return [...out]});
+const defaultProgress=p=>({entries:p.clues.split('').map(Number),notes:Array(81).fill(0),hintsUsed:0,elapsed:0,completed:false,best:null});
+const saved=(()=>{try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return value&&value.version===1&&Array.isArray(value.puzzles)?value:null}catch{return null}})();
+function validProgress(p,c){if(!c||!Array.isArray(c.entries)||c.entries.length!==81||!Array.isArray(c.notes)||c.notes.length!==81)return null;
+ const givens=p.clues.split('').map(Number);
+ const entries=c.entries.map((v,i)=>givens[i]||((Number.isInteger(v)&&v>=0&&v<=9)?v:0));
+ const notes=c.notes.map((v,i)=>entries[i]?0:Number.isInteger(v)&&v>=0&&v<=511?v:0);
+ const completed=entries.every((x,i)=>x===Number(p.solution[i]));
+ return {entries,notes,hintsUsed:Number.isInteger(c.hintsUsed)?Math.max(0,Math.min(3,c.hintsUsed)):0,elapsed:Number.isFinite(c.elapsed)?Math.max(0,Math.min(360000,Math.floor(c.elapsed))):0,completed,best:Number.isFinite(c.best)&&c.best>0?Math.floor(c.best):null};
+}
+const progress=PUZZLES.map((p,i)=>validProgress(p,saved?.puzzles?.[i])||defaultProgress(p));
+const histories=Array.from({length:5},()=>[]);
+let active=0,selected=PUZZLES[0].clues.indexOf('0'),noteMode=false,wrong=new Set(),wrongTimer=null,notification='',noticeKind='',noticeTimer=null;
+function store(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,puzzles:progress}))}catch{}}
+function state(){return progress[active]}
+function formatTime(n){const m=Math.floor(n/60),s=n%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function setStatus(text,kind='',duration=0){notification=text;noticeKind=kind;clearTimeout(noticeTimer);renderStatus();if(duration)noticeTimer=setTimeout(()=>{notification='';noticeKind='';renderStatus()},duration)}
+function renderStatus(){const el=$('status');el.className='status-text'+(noticeKind?' '+noticeKind:'');el.textContent=notification|| (state().completed?'完成！ 別の問題にも挑戦しましょう。':noteMode?'メモON：候補数字を入力できます。':'マスを選び、1〜9の数字を入力してください。')}
+const cells=[];
+for(let i=0;i<81;i++){
+ const b=document.createElement('button');b.type='button';b.className='cell';b.dataset.row=String(Math.floor(i/9));b.dataset.col=String(i%9);b.dataset.index=String(i);b.tabIndex=-1;b.addEventListener('click',()=>select(i));board.appendChild(b);cells.push(b);
+}
+for(let j=0;j<5;j++){
+ const p=PUZZLES[j],b=document.createElement('button');b.type='button';b.className='puzzle-btn';b.dataset.puzzle=String(j);b.innerHTML=`<span class="pnum">${String(j+1).padStart(2,'0')}</span><span class="difficulty">${p.name}</span>`;b.addEventListener('click',()=>switchPuzzle(j));$('puzzleTabs').appendChild(b);
+}
+for(let n=1;n<=9;n++){
+ const b=document.createElement('button');b.type='button';b.className='num';b.textContent=String(n);b.dataset.digit=String(n);b.setAttribute('aria-label',`${n}を入力`);b.addEventListener('click',()=>input(n));$('numberKeys').appendChild(b);
+}
+const erase=document.createElement('button');erase.type='button';erase.className='num erase';erase.textContent='⌫';erase.setAttribute('aria-label','選択した数字またはメモを消す');erase.addEventListener('click',()=>input(0));$('numberKeys').appendChild(erase);
+function select(i){selected=i;renderBoard();if(PUZZLES[active].clues[i]!=='0')setStatus('最初からある数字は変更できません。','notice',1200);else if(state().completed)setStatus('この問題はクリア済みです。','notice',1200)}
+function conflicts(){const a=state().entries,set=new Set();for(let i=0;i<81;i++)if(a[i])for(const peer of peers[i])if(a[peer]===a[i]){set.add(i);set.add(peer)}return set}
+function renderBoard(){const p=PUZZLES[active],s=state(),conflict=conflicts(),sel=selected,focusValue=sel>=0?s.entries[sel]:0;
+ for(let i=0;i<81;i++){
+  const b=cells[i],value=s.entries[i],given=p.clues[i]!=='0';
+  const related=sel>=0&&(peers[sel].includes(i));
+  const classes=['cell'];if(given)classes.push('given');if(related)classes.push('related');if(focusValue&&value===focusValue)classes.push('equal');if(sel===i)classes.push('selected');if(conflict.has(i))classes.push('conflict');if(wrong.has(i))classes.push('wrong');b.className=classes.join(' ');
+  b.setAttribute('aria-label',`${Math.floor(i/9)+1}行${i%9+1}列、${value?value+'、'+(given?'固定':'入力済み'):s.notes[i]?'候補あり':'空欄'}`);
+  b.setAttribute('aria-pressed',sel===i?'true':'false');
+  if(value){if(b.textContent!==String(value)||b.querySelector('.candidates'))b.textContent=String(value)}
+  else if(s.notes[i]){const mask=s.notes[i];const marks=Array.from({length:9},(_,j)=>`<i>${mask&(1<<j)?j+1:''}</i>`).join('');b.innerHTML=`<span class="candidates" aria-hidden="true">${marks}</span>`}
+  else if(b.childNodes.length)b.replaceChildren();
+ }
+ Array.from($('numberKeys').children).forEach(b=>b.classList.toggle('selected-digit',Number(b.dataset.digit)===focusValue&&Boolean(focusValue)));
+}
+function renderTabs(){Array.from($('puzzleTabs').children).forEach((el,j)=>{el.classList.toggle('active',j===active);el.classList.toggle('done',progress[j].completed);el.setAttribute('aria-current',j===active?'true':'false')})}
+function renderStats(){const s=state(),filled=s.entries.filter(Boolean).length; $('problemLabel').textContent=`${String(active+1).padStart(2,'0')} / 05`;$('filledCount').textContent=`${filled} / 81`;$('clock').textContent=formatTime(s.elapsed);$('hintsCount').textContent=`${3-s.hintsUsed} 回`;$('progressFill').style.width=`${Math.round(filled/81*100)}%`; $('hintButton').disabled=s.hintsUsed>=3||s.completed;$('hintButton').querySelector('.mini').textContent=`あと${3-s.hintsUsed}回`;$('undoButton').disabled=histories[active].length===0; $('notesButton').classList.toggle('notes-on',noteMode);$('notesButton').setAttribute('aria-pressed',noteMode?'true':'false');$('notesButton').querySelector('.mini').textContent=noteMode?'ON':'OFF';}
+function renderWin(){const s=state();$('winOverlay').hidden=!s.completed||winDismissed[active];$('winMessage').textContent=`第${active+1}問「${PUZZLES[active].name}」クリア！\nタイム ${formatTime(s.elapsed)}${s.hintsUsed?' ／ ヒント'+s.hintsUsed+'回':''}`;$('nextProblem').textContent=active===4?'第1問へ ›':'次の問題へ ›';}
+const winDismissed=[false,false,false,false,false];
+function render(){renderTabs();renderBoard();renderStats();renderWin();renderStatus()}
+function switchPuzzle(idx){if(idx<0||idx>=5)return;active=idx;selected=PUZZLES[idx].clues.indexOf('0');wrong.clear();clearTimeout(wrongTimer);notification='';noticeKind='';noteMode=false;render();}
+function remember(){const s=state();histories[active].push({entries:[...s.entries],notes:[...s.notes],hintsUsed:s.hintsUsed,elapsed:s.elapsed,completed:s.completed});if(histories[active].length>120)histories[active].shift();}
+function completeIfSolved(){const s=state(),p=PUZZLES[active];if(s.entries.every((x,i)=>x===Number(p.solution[i]))){s.completed=true;winDismissed[active]=false;if(s.best===null||s.elapsed<s.best)s.best=s.elapsed;setStatus('第'+(active+1)+'問クリア！ おめでとうございます！','notice');return true}return false}
+function clearPeerNotes(idx,digit){const s=state();for(const i of peers[idx])s.notes[i]&=~(1<<(digit-1))}
+function input(n){const s=state(),p=PUZZLES[active];if(s.completed){setStatus('クリア済みです。ほかの問題にも挑戦してください。','notice',1800);return}if(selected<0){setStatus('先に空欄を選んでください。','notice',1300);return}if(p.clues[selected]!=='0'){setStatus('黒い数字は変更できません。','notice',1300);return}
+ if(n>=1&&n<=9&&noteMode){if(s.entries[selected]){setStatus('メモするには、このマスの数字を消してください。','notice',1400);return}remember();s.notes[selected]^=(1<<(n-1));}
+ else if(n===0){if(!s.entries[selected]&&!s.notes[selected])return;remember();s.entries[selected]=0;s.notes[selected]=0}
+ else if(n>=1&&n<=9){if(s.entries[selected]===n&&s.notes[selected]===0)return;remember();s.entries[selected]=n;s.notes[selected]=0;clearPeerNotes(selected,n)}else return;
+ wrong.clear();clearTimeout(wrongTimer);completeIfSolved();store();render();}
+function undo(){if(!histories[active].length){setStatus('戻せる操作がありません。','notice',1300);return}const prev=histories[active].pop(),s=state();Object.assign(s,prev);wrong.clear();clearTimeout(wrongTimer);winDismissed[active]=false;notification='';store();render();}
+function check(){const s=state(),p=PUZZLES[active];wrong.clear();let bad=0;for(let i=0;i<81;i++)if(s.entries[i]&&s.entries[i]!==Number(p.solution[i])){wrong.add(i);bad++}clearTimeout(wrongTimer);if(bad){setStatus(`${bad}マスに間違いがあります（赤いマス）。`,'warn',2300);wrongTimer=setTimeout(()=>{wrong.clear();renderBoard()},2300)}else{setStatus(`入力済みの数字は正解です。残り${s.entries.filter(x=>!x).length}マス。`,'notice',2300)}renderBoard();}
+function hint(){const s=state(),p=PUZZLES[active];if(s.completed||s.hintsUsed>=3)return;let i=selected;if(i<0||p.clues[i]!=='0'||s.entries[i]===Number(p.solution[i]))i=s.entries.findIndex((x,k)=>p.clues[k]==='0'&&x!==Number(p.solution[k]));if(i<0)return;remember();const digit=Number(p.solution[i]);s.entries[i]=digit;s.notes[i]=0;s.hintsUsed++;selected=i;clearPeerNotes(i,digit);wrong.clear();clearTimeout(wrongTimer);setStatus(`ヒント：${Math.floor(i/9)+1}行${i%9+1}列は「${digit}」です。`,'notice',2400);completeIfSolved();store();render();}
+function reset(){const p=PUZZLES[active],s=state();if(!window.confirm(`第${active+1}問「${p.name}」を最初からやり直しますか？\n入力内容・メモ・経過時間が消えます。`))return;const best=s.best;progress[active]=defaultProgress(p);progress[active].best=best;histories[active]=[];selected=p.clues.indexOf('0');winDismissed[active]=false;noteMode=false;wrong.clear();clearTimeout(wrongTimer);setStatus('最初から始めます。','notice',1200);store();render();}
+$('notesButton').addEventListener('click',()=>{noteMode=!noteMode;renderStats();renderStatus()});$('undoButton').addEventListener('click',undo);$('checkButton').addEventListener('click',check);$('hintButton').addEventListener('click',hint);$('resetButton').addEventListener('click',reset);$('nextProblem').addEventListener('click',()=>switchPuzzle((active+1)%5));$('closeWin').addEventListener('click',()=>{winDismissed[active]=true;renderWin()});
+board.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)){e.preventDefault();input(Number(e.key))}else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){e.preventDefault();input(0)}else if(e.key.toLowerCase()==='n'){e.preventDefault();noteMode=!noteMode;renderStats();renderStatus()}else if(e.key.startsWith('Arrow')){e.preventDefault();let r=Math.floor(selected/9),c=selected%9;if(e.key==='ArrowLeft')c=(c+8)%9;if(e.key==='ArrowRight')c=(c+1)%9;if(e.key==='ArrowUp')r=(r+8)%9;if(e.key==='ArrowDown')r=(r+1)%9;selected=r*9+c;renderBoard();cells[selected].focus({preventScroll:true})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)store()});window.addEventListener('pagehide',store);
+setInterval(()=>{const s=state();if(document.visibilityState==='visible'&&!s.completed){s.elapsed++;$('clock').textContent=formatTime(s.elapsed);if(s.elapsed%5===0)store()}},1000);
+if(new URLSearchParams(location.search).has('test'))window.__sudokuTest={puzzles:PUZZLES,state:()=>({active,selected,noteMode,progress:progress.map(p=>({...p,entries:[...p.entries],notes:[...p.notes]})),historyCount:histories.map(x=>x.length)}),switchPuzzle,select,input,undo,check,hint,reset,conflicts,solution:()=>PUZZLES[active].solution};
+store();render();
+})();
+</script>
+</body>
+</html>
