@@ -62,9 +62,24 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:#c6ad85;bo
 /* touch-guard-v1: avoid iOS text selection and native callouts on controls */
 .pad,.pad *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none;touch-action:none;}
 </style>
+<!-- IC LAND common game-list navigation -->
+<style id="icland-return-style">
+#icland-return{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin:0 0 7px;font:800 11px/1.35 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}
+#icland-return a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 12px;border:1px solid #879aae;border-radius:9px;background:#1a2a42;color:#f3f7ff;text-decoration:none;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 5px #0003}
+#icland-return a:focus-visible{outline:3px solid #ffe6a1;outline-offset:2px}
+#icland-return a:active{background:#345478}
+#icland-return .icland-name{font-size:10px;font-weight:800;letter-spacing:.015em;color:#b8c9d8;text-align:right;white-space:nowrap}
+@media(max-width:350px){#icland-return{gap:4px}#icland-return a{padding:5px 8px;font-size:10px}#icland-return .icland-name{font-size:9px}}
+@media(max-height:640px){#icland-return{min-height:28px;margin-bottom:4px}#icland-return a{min-height:28px;padding-top:4px;padding-bottom:4px}}
+</style>
+<!-- End IC LAND common navigation -->
 </head>
 <body>
 <main class="app">
+<nav id="icland-return" aria-label="ゲームセンターへ戻る">
+ <a href="https://kmitsuyama.github.io/donguri/" aria-label="IC LAND ミツヤマ３のゲーム一覧へ戻る">‹ ゲーム一覧に戻る</a>
+ <span class="icland-name" aria-hidden="true">IC LAND ミツヤマ３</span>
+</nav>
  <header><div class="brand"><strong>倉庫番</strong><small>SOKOBAN · RETRO PUZZLE</small></div><span class="edition">30 ORIGINAL STAGES</span></header>
  <section class="hud" aria-label="ゲーム情報">
   <div class="stat"><span>STAGE</span><strong id="levelNum">01 / 30</strong></div>
