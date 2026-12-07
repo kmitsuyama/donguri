@@ -21,9 +21,24 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cur
 @media(max-width:345px){.app{padding-left:8px;padding-right:8px}.scorebar{grid-template-columns:1fr 67px 1fr;gap:5px}.score{padding:5px 6px}.score-top{font-size:9px}.turns strong{font-size:20px}.rotate{gap:4px;font-size:12px}.rotate b{font-size:28px}.controls{gap:7px}.mapbtn{padding:6px 8px;font-size:11px}}
 @media(min-width:720px){.app{padding-top:18px}}
 </style>
+<!-- IC LAND common game-list navigation -->
+<style id="icland-return-style">
+#icland-return{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin:0 0 7px;font:800 11px/1.35 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}
+#icland-return a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 12px;border:1px solid #879aae;border-radius:9px;background:#1a2a42;color:#f3f7ff;text-decoration:none;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 5px #0003}
+#icland-return a:focus-visible{outline:3px solid #ffe6a1;outline-offset:2px}
+#icland-return a:active{background:#345478}
+#icland-return .icland-name{font-size:10px;font-weight:800;letter-spacing:.015em;color:#b8c9d8;text-align:right;white-space:nowrap}
+@media(max-width:350px){#icland-return{gap:4px}#icland-return a{padding:5px 8px;font-size:10px}#icland-return .icland-name{font-size:9px}}
+@media(max-height:640px){#icland-return{min-height:28px;margin-bottom:4px}#icland-return a{min-height:28px;padding-top:4px;padding-bottom:4px}}
+</style>
+<!-- End IC LAND common navigation -->
 </head>
 <body>
 <main class="app">
+<nav id="icland-return" aria-label="ゲームセンターへ戻る">
+ <a href="https://kmitsuyama.github.io/donguri/" aria-label="IC LAND ミツヤマ３のゲーム一覧へ戻る">‹ ゲーム一覧に戻る</a>
+ <span class="icland-name" aria-hidden="true">IC LAND ミツヤマ３</span>
+</nav>
  <header><div class="brand"><div class="emblem" aria-hidden="true">◐</div><div><h1>KAGE <span>TORI</span></h1><small>光と影の陣取りゲーム</small></div></div><div class="round-pill">LIGHT × TERRITORY</div></header>
  <div class="settings"><div class="seg" role="group" aria-label="プレイモード"><button id="modeCpu" class="active" type="button">1P · CPU対戦</button><button id="modeTwo" type="button">2P · ふたり対戦</button></div><button id="mapButton" class="mapbtn" type="button">▦ MAP 1 ▾</button></div>
  <div class="scorebar"><div id="bluePanel" class="score blue active"><div class="score-top"><span class="name">● BLUE</span><span id="blueTitle">あなた</span></div><strong id="blueScore">0</strong><small>マス</small></div><div class="turns"><strong id="turnCount">0/16</strong><span>TURN</span></div><div id="orangePanel" class="score orange"><div class="score-top"><span class="name">● ORANGE</span><span id="orangeTitle">CPU</span></div><strong id="orangeScore">0</strong><small>マス</small></div></div>
