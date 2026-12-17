@@ -43,6 +43,32 @@ h2{font-size:clamp(21px,5.1vw,25px);margin:15px 0 7px;line-height:1.23;overflow-
 footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-height:1.8}
 @media(max-width:480px){.wrapper{padding:22px 13px 30px}.header{margin-bottom:20px}.grid{gap:11px}.game-card{min-height:172px;padding:17px 18px}.game-icon{font-size:27px}h2{margin:11px 0 5px}.game-description{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.game-card{transition:none}}
+
+/* Daily information (independent of game cards) */
+.dashboard{margin:0 0 20px;padding:16px;border:1px solid #627493;border-radius:19px;background:linear-gradient(142deg,#253750,#19243b);box-shadow:0 9px 21px #060b1a70}
+.dashboard-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dashboard-title h2{font-size:19px;margin:0;color:var(--gold)}
+.dashboard-date{font-size:12px;color:var(--soft);font-weight:750}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dashboard-panel{min-width:0;padding:13px;border-radius:13px;background:#101a2c99;border:1px solid #526481}
+.dashboard-panel h3{margin:0;font-size:14px;color:#dce8f8}
+.dashboard-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dashboard select,.dashboard button{font:inherit;font-size:12px;border-radius:8px;color:var(--ink);background:#283a57;border:1px solid #6d809e;padding:7px 9px;min-height:34px}
+.dashboard button{cursor:pointer}
+.dashboard button:disabled{opacity:.6;cursor:wait}
+.dashboard :is(a,button,select):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.weather-main{display:flex;align-items:center;gap:9px;margin:12px 0 9px;min-height:36px}
+.weather-icon{font-size:27px;line-height:1}
+.weather-description{font-size:19px;font-weight:850;line-height:1.3}
+.weather-values{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#cad4e5;margin:0 0 10px}
+.weather-values strong{font-size:17px;font-weight:850}
+.weather-high{color:#ffb4a2}.weather-low{color:#a8d5ff}.weather-rain{color:#e9f3ff}
+.dashboard-note{font-size:11px;line-height:1.5;color:var(--soft);margin:5px 0 0;overflow-wrap:anywhere}
+.dashboard-note a{color:#c9dcf8;text-underline-offset:2px}
+.rail-button{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px;border-radius:9px;background:#f4d59d;color:#282f47;font-size:13px;font-weight:850;text-align:center;text-decoration:none}
+.rail-button:hover{background:#ffebbf}
+.rail-message{font-size:13px;line-height:1.6;color:#dce8f8;margin:10px 0 0}
+@media(max-width:600px){.dashboard-grid{grid-template-columns:1fr}.dashboard{padding:12px;margin-bottom:14px}.dashboard-panel{padding:10px 12px}.dashboard-title{margin-bottom:9px}.dashboard-title h2{font-size:17px}}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"IC LAND ミツヤマ３","url":"https://kmitsuyama.github.io/donguri/","inLanguage":"ja","description":"IC LAND ミツヤマ３は無料で遊べるレトロ風WEBゲームセンター。CIRCUS!、PONG!、倉庫番、デジタルインベーダーなど全11作品をスマホ・PCのブラウザで楽しめます。"},{"@type":"CollectionPage","name":"IC LAND ミツヤマ３｜ゲーム一覧","url":"https://kmitsuyama.github.io/donguri/","inLanguage":"ja","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"CIRCUS!","url":"https://kmitsuyama.github.io/donguri/circus/"},{"@type":"ListItem","position":2,"name":"HEAD ON","url":"https://kmitsuyama.github.io/donguri/headon/"},{"@type":"ListItem","position":3,"name":"PONG!","url":"https://kmitsuyama.github.io/donguri/pong/"},{"@type":"ListItem","position":4,"name":"NUMBER BALL","url":"https://kmitsuyama.github.io/donguri/number-ball/"},{"@type":"ListItem","position":5,"name":"倉庫番","url":"https://kmitsuyama.github.io/donguri/sokoban/"},{"@type":"ListItem","position":6,"name":"倉庫番2","url":"https://kmitsuyama.github.io/donguri/sokoban2/"},{"@type":"ListItem","position":7,"name":"KAGE TORI","url":"https://kmitsuyama.github.io/donguri/kage-tori/"},{"@type":"ListItem","position":8,"name":"GURURI","url":"https://kmitsuyama.github.io/donguri/gururi/"},{"@type":"ListItem","position":9,"name":"SKY BLAZE","url":"https://kmitsuyama.github.io/donguri/sky-blaze/"},{"@type":"ListItem","position":10,"name":"DIGITAL INVADER","url":"https://kmitsuyama.github.io/donguri/digital-invader/"},{"@type":"ListItem","position":11,"name":"SUDOKU","url":"https://kmitsuyama.github.io/donguri/sudoku/"}]}}]}</script>
@@ -55,6 +81,34 @@ footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-heigh
 <p class="subtitle">無料のレトロ風WEBゲーム11作品。スマホでもパソコンでもブラウザから遊べます。</p>
 <span class="counter">全11作品 · 公開中</span>
 </header>
+
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <div class="dashboard-title"><h2 id="dashboard-title">今日のダッシュボード</h2><span class="dashboard-date" id="dashboard-date"></span></div>
+  <div class="dashboard-grid">
+    <section class="dashboard-panel" aria-labelledby="weather-title">
+      <div class="dashboard-line">
+        <h3 id="weather-title">今日の天気</h3>
+        <select id="weather-location" aria-label="天気の地域">
+          <option value="izumi">和泉市</option>
+          <option value="osaka">大阪市</option>
+        </select>
+      </div>
+      <div id="weather-result" aria-live="polite">
+        <div class="weather-main"><span class="weather-icon" id="weather-icon" aria-hidden="true">🌡️</span><span class="weather-description" id="weather-description">取得中…</span></div>
+        <div class="weather-values"><span>最高 <strong class="weather-high" id="weather-high">—</strong></span><span>最低 <strong class="weather-low" id="weather-low">—</strong></span><span>降水確率（最大） <strong class="weather-rain" id="weather-rain">—</strong></span></div>
+      </div>
+      <div class="dashboard-line"><p class="dashboard-note" id="weather-updated" role="status">当日の予報を読み込み中</p><button id="weather-refresh" type="button">更新 ↻</button></div>
+      <p class="dashboard-note">予報：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>（日本語表示・丸め処理、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
+      <noscript><p class="dashboard-note">天気の自動取得にはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+    <section class="dashboard-panel" aria-labelledby="rail-title">
+      <h3 id="rail-title">🚃 JR阪和線</h3>
+      <p class="rail-message">天王寺〜和歌山の運行状況</p>
+      <a class="rail-button" href="https://trafficinfo.westjr.co.jp/" target="_blank" rel="noopener noreferrer">JR西日本の最新運行情報を開く ↗</a>
+      <p class="dashboard-note">公式サイトで「近畿エリア → 阪和線」をご確認ください。運行状況はこの画面では自動取得していません。</p>
+    </section>
+  </div>
+</section>
 <section class="grid" aria-label="ゲーム一覧">
 <a class="game-card" href="./circus/" aria-label="CIRCUS! v1.2.3 を遊ぶ">
   <div class="game-head"><span class="game-icon" aria-hidden="true">🎪</span><span class="game-genre">アクション</span></div>
@@ -125,5 +179,117 @@ footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-heigh
 </section>
 <footer>ゲームを選ぶとプレイ画面が開きます。<br>インストール不要・ブラウザでプレイできます。</footer>
 </main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const regions = { izumi: [34.48,135.42], osaka: [34.69,135.50] };
+  const selector = $('weather-location');
+  const button = $('weather-refresh');
+  const format = (date, opts) => new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', ...opts}).format(date);
+  function dayKey(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+    const part = type => parts.find(p => p.type === type).value;
+    return part('year')+'-'+part('month')+'-'+part('day');
+  }
+  function setDate() {
+    $('dashboard-date').textContent = format(new Date(), {month:'long',day:'numeric',weekday:'short'});
+  }
+  const weatherTypes = [
+    [[0],'☀️','晴れ'], [[1],'🌤️','おおむね晴れ'], [[2],'⛅','晴れ時々くもり'], [[3],'☁️','くもり'],
+    [[45,48],'🌫️','霧'], [[51,53,55,56,57],'🌦️','霧雨'], [[61,63,65,66,67],'🌧️','雨'],
+    [[71,73,75,77,85,86],'🌨️','雪'], [[80,81,82],'🌦️','にわか雨'], [[95,96,99],'⛈️','雷雨']
+  ];
+  function renderWeather(data) {
+    const type = weatherTypes.find(entry => entry[0].includes(data.code)) || [[], '🌡️', '天気不明'];
+    $('weather-icon').textContent = type[1];
+    $('weather-description').textContent = type[2];
+    $('weather-high').textContent = Math.round(data.high)+'℃';
+    $('weather-low').textContent = Math.round(data.low)+'℃';
+    $('weather-rain').textContent = Math.round(data.rain)+'%';
+  }
+  function valid(data) {
+    return data && data.date === dayKey() &&
+      [data.code,data.high,data.low,data.rain].every(Number.isFinite) &&
+      data.rain >= 0 && data.rain <= 100 && Number.isFinite(Date.parse(data.fetchedAt)) &&
+      dayKey(new Date(data.fetchedAt)) === data.date;
+  }
+  function readCache(region) {
+    try {
+      const data = JSON.parse(localStorage.getItem('icland-weather-v1-'+region));
+      return valid(data) ? data : null;
+    } catch { return null; }
+  }
+  function clearWeather(message) {
+    $('weather-icon').textContent = '🌡️';
+    $('weather-description').textContent = message;
+    for (const id of ['weather-high','weather-low','weather-rain']) $(id).textContent = '—';
+  }
+  function timeLabel(data) {
+    return format(new Date(data.fetchedAt), {hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 取得';
+  }
+  let activeRequest = 0, controller = null, lastAttempt = 0, lastDate = dayKey();
+  async function updateWeather() {
+    setDate();
+    lastDate = dayKey();
+    lastAttempt = Date.now();
+    const region = selector.value;
+    if (!Object.hasOwn(regions,region)) return;
+    if (controller) controller.abort();
+    const request = ++activeRequest;
+    controller = new AbortController();
+    const signal = controller.signal;
+    const cached = readCache(region);
+    if (cached) { renderWeather(cached); $('weather-updated').textContent = timeLabel(cached)+'（更新中）'; }
+    else { clearWeather('取得中…'); $('weather-updated').textContent = '当日の予報を読み込み中'; }
+    button.disabled = true;
+    const timeout = setTimeout(() => controller && request === activeRequest && controller.abort(), 10000);
+    try {
+      const [lat,lon] = regions[region];
+      const url = new URL('https://api.open-meteo.com/v1/forecast');
+      url.search = new URLSearchParams({latitude:lat,longitude:lon,daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'Asia/Tokyo',forecast_days:1}).toString();
+      const response = await fetch(url, {signal, cache:'no-store'});
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      const json = await response.json();
+      const d = json.daily;
+      const data = {date:d.time[0],code:d.weather_code[0],high:d.temperature_2m_max[0],low:d.temperature_2m_min[0],rain:d.precipitation_probability_max[0],fetchedAt:new Date().toISOString()};
+      if (!valid(data)) throw new Error('invalid forecast');
+      if (request !== activeRequest) return;
+      renderWeather(data);
+      $('weather-updated').textContent = timeLabel(data)+'（日本時間）';
+      try { localStorage.setItem('icland-weather-v1-'+region,JSON.stringify(data)); } catch {}
+    } catch {
+      if (request !== activeRequest) return;
+      if (cached && valid(cached)) {
+        renderWeather(cached);
+        $('weather-updated').textContent = timeLabel(cached)+'（更新失敗・前回の予報）';
+      } else {
+        clearWeather('取得できません');
+        $('weather-updated').textContent = '通信状況をご確認のうえ、更新してください';
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request === activeRequest) { button.disabled = false; controller = null; }
+    }
+  }
+  try {
+    const preferred = localStorage.getItem('icland-weather-region-v1');
+    if (Object.hasOwn(regions,preferred)) selector.value = preferred;
+  } catch {}
+  selector.addEventListener('change', () => {
+    try { localStorage.setItem('icland-weather-region-v1',selector.value); } catch {}
+    updateWeather();
+  });
+  button.addEventListener('click',updateWeather);
+  function refreshIfNeeded() {
+    if (!document.hidden && (dayKey() !== lastDate || Date.now()-lastAttempt >= 30*60*1000)) updateWeather();
+  }
+  document.addEventListener('visibilitychange',refreshIfNeeded);
+  window.addEventListener('pageshow',refreshIfNeeded);
+  setInterval(refreshIfNeeded,60*1000);
+  updateWeather();
+})();
+</script>
 </body>
 </html>
