@@ -49,7 +49,8 @@ footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-heigh
 .dashboard-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .dashboard-title h2{font-size:19px;margin:0;color:var(--gold)}
 .dashboard-date{font-size:12px;color:var(--soft);font-weight:750}
-.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dashboard-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+@media(min-width:601px) and (max-width:899px){.dashboard-grid{grid-template-columns:1fr 1fr}.dashboard-panel:first-child{grid-column:1/-1}}
 .dashboard-panel{min-width:0;padding:13px;border-radius:13px;background:#101a2c99;border:1px solid #526481}
 .dashboard-panel h3{margin:0;font-size:14px;color:#dce8f8}
 .dashboard-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -65,9 +66,9 @@ footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-heigh
 .weather-high{color:#ffb4a2}.weather-low{color:#a8d5ff}.weather-rain{color:#e9f3ff}
 .dashboard-note{font-size:11px;line-height:1.5;color:var(--soft);margin:5px 0 0;overflow-wrap:anywhere}
 .dashboard-note a{color:#c9dcf8;text-underline-offset:2px}
-.rail-button{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px;border-radius:9px;background:#f4d59d;color:#282f47;font-size:13px;font-weight:850;text-align:center;text-decoration:none}
-.rail-button:hover{background:#ffebbf}
-.rail-message{font-size:13px;line-height:1.6;color:#dce8f8;margin:10px 0 0}
+.traffic-button{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px;border-radius:9px;background:#f4d59d;color:#282f47;font-size:13px;font-weight:850;text-align:center;text-decoration:none}
+.traffic-button:hover{background:#ffebbf}
+.traffic-message{font-size:13px;line-height:1.6;color:#dce8f8;margin:10px 0 0}
 @media(max-width:600px){.dashboard-grid{grid-template-columns:1fr}.dashboard{padding:12px;margin-bottom:14px}.dashboard-panel{padding:10px 12px}.dashboard-title{margin-bottom:9px}.dashboard-title h2{font-size:17px}}
 </style>
 
@@ -103,9 +104,14 @@ footer{margin-top:30px;text-align:center;color:#aebed5;font-size:12px;line-heigh
     </section>
     <section class="dashboard-panel" aria-labelledby="rail-title">
       <h3 id="rail-title">🚃 JR阪和線</h3>
-      <p class="rail-message">天王寺〜和歌山の運行状況</p>
-      <a class="rail-button" href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener noreferrer">近畿エリアの運行情報を開く ↗</a>
+      <p class="traffic-message">天王寺〜和歌山の運行状況</p>
+      <a class="traffic-button" href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener noreferrer">近畿エリアの運行情報を開く ↗</a>
       <p class="dashboard-note">JR西日本のページで「阪和線」をご確認ください。運行状況はこの画面では自動取得していません。</p>
+    </section>
+    <section class="dashboard-panel" aria-labelledby="road-title">
+      <h3 id="road-title">🛣️ 阪神高速</h3>
+      <p class="traffic-message">渋滞・工事規制・通行止め情報</p>
+      <a class="traffic-button" href="https://www.hanshin-exp.co.jp/drivers/douro/" target="_blank" rel="noopener noreferrer">阪神高速の道路情報を開く ↗</a>
     </section>
   </div>
 </section>
