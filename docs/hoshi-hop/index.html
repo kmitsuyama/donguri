@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1026">
-<meta name="description" content="HOSHI HOP（ホシホップ）は宇宙ウサギと星を集める全5面の迷路ゲーム。スマホのスワイプ・方向ボタンとキーボードで遊べます。">
+<meta name="description" content="HOSHI HOP（ホシホップ）は宇宙ウサギと星を集める全5面の迷路ゲーム。画面下のパッドをなぞって移動。自動前進や十字キー、キーボードにも対応。">
 <link rel="canonical" href="https://kmitsuyama.github.io/donguri/hoshi-hop/">
 <title>HOSHI HOP｜IC LAND ミツヤマ３</title>
 <style>
@@ -19,7 +19,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;tex
 button{border:0;padding:0;background:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
-main{--panel:clamp(133px,21vh,169px);--size:min(100%,500px, max(230px,calc((var(--avail) - var(--panel) - 102px)/1.21)));width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:8px}
+main{--panel:clamp(150px,21vh,174px);--size:min(100%,500px, max(230px,calc((var(--avail) - var(--panel) - 102px)/1.21)));width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:8px}
 nav,.cabinet,.bottom{width:var(--size)}
 nav{height:36px;display:flex;align-items:center;justify-content:space-between;gap:7px}
 .back{display:inline-flex;align-items:center;gap:6px;margin-right:auto;min-height:34px;color:var(--pale);font-size:13px;white-space:nowrap}
@@ -39,14 +39,37 @@ canvas{display:block;image-rendering:pixelated}
 .board{position:relative}
 #field{width:100%;height:auto;touch-action:none}
 .bottom{height:var(--panel);padding-top:5px;display:grid;place-items:center;position:relative}
-#intro{width:100%;text-align:center;display:grid;gap:10px;justify-items:center}
-#intro p{font-size:clamp(12px,3.4vw,15px);letter-spacing:.015em}
+#intro{width:100%;text-align:center;display:grid;gap:7px;justify-items:center}
+#intro p{font-size:clamp(12px,3.4vw,14px);line-height:1.25}
 #intro b{color:var(--gold)}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffed91 0 8%,#ffdc62 8%,#ffc24a);color:#38204c;font-weight:900;letter-spacing:.07em;box-shadow:0 5px #b65e37,0 9px #080a1d,inset 0 0 0 2px #ffe496;min-height:48px;border-radius:14px;font-size:18px;width:min(85%,295px);margin-bottom:7px}
 .big:active,.hop:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px #b65e37,0 5px #080a1d}
 .big.start:before{content:"";display:block;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#38204c}
 .record{font-size:12px;letter-spacing:.1em}.record b{font-size:14px}
+.modes{width:min(100%,360px);display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:13px;background:#0e152e;border:1px solid #44517a;gap:3px}
+.modes button{border-radius:9px;color:var(--pale);font-size:clamp(12px,3.6vw,14px);font-weight:800;height:36px;white-space:nowrap}
+.modes [aria-pressed=true]{color:#92ffeb;background:#194450;box-shadow:inset 0 0 0 1px #50cfbf}
+.modes button:hover{color:#fff}
 #controller{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:10px;touch-action:none}
+.track{position:relative;flex:1;height:calc(100% - 6px);min-width:0;border:1px solid #677ab8;border-radius:17px;overflow:hidden;isolation:isolate;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#29406999,transparent 83%),radial-gradient(circle,#859bde47 1px,transparent 1.2px) center / 16px 16px,linear-gradient(#192547,#141d41);box-shadow:inset 0 0 22px #09112b77,0 4px #070b1b}
+.track *{pointer-events:none}
+.track:before{content:"";position:absolute;inset:6px;border:1px dashed #89a5e642;border-radius:11px}
+.track.tracking{border-color:var(--aqua);cursor:grabbing}
+.padName,.padHint{position:absolute;left:0;right:0;text-align:center;font-size:clamp(11px,3vw,13px);line-height:1.35;text-shadow:0 1px 3px #0e1533;white-space:nowrap}
+.padName{top:10%;letter-spacing:.08em;color:#e6ebff;font-weight:850}
+.padHint{bottom:10%;color:#bccef4}
+.compass,#dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.compass{width:min(76px,45%);height:min(76px,51%);display:grid;place-items:center}
+.compass i,#dot:before{position:absolute;width:11px;height:11px;border:solid #a6bce9;border-width:3px 3px 0 0}
+.compass i:nth-child(1){top:3px;transform:rotate(-45deg)}
+.compass i:nth-child(2){right:3px;transform:rotate(45deg)}
+.compass i:nth-child(3){bottom:3px;transform:rotate(135deg)}
+.compass i:nth-child(4){left:3px;transform:rotate(225deg)}
+#dot{width:29px;height:29px;border:2px solid #9deadd;box-shadow:0 0 17px #56dded70,inset 0 0 10px #56dded66;background:#39748a;display:grid;place-items:center}
+.tracking #dot{background:var(--aqua);width:35px;height:35px;border-color:#defdff;box-shadow:0 0 24px #59f1ddba}
+#dot[data-move]:before{content:"";border-color:#11294e;transform:rotate(var(--turn)) translate(1px,-1px)}
+.tracking .compass{opacity:.32}
+.tracking .padName{color:var(--aqua)}
 .dpad{height:min(93%,145px);aspect-ratio:1.19;position:relative;touch-action:none}
 .key{position:absolute;width:33.33%;height:33.33%;border-radius:12px;border:1px solid #657db4;box-shadow:inset 0 3px #ffffff17,0 4px #111837,0 6px #080b1e;background:linear-gradient(#404f86,#273660);display:grid;place-items:center;touch-action:none}
 .key:before{display:block;content:"";border:solid transparent;border-width:0 11px 14px 11px;border-bottom-color:#eff5ff;transform:rotate(var(--angle))}
@@ -69,14 +92,16 @@ h2{font-size:clamp(19px,5vw,24px);color:var(--gold);font-weight:950;letter-spaci
 #how strong{color:var(--aqua)}
 #action{margin-inline:auto;min-height:42px;font-size:16px}
 #secondary{margin-top:7px;text-decoration:underline;text-underline-offset:4px;color:var(--pale);font-size:13px;min-height:31px}
-@media(max-height:640px) and (orientation:portrait){main{--panel:122px;gap:6px;--size:min(100%,max(226px,calc((var(--avail) - 215px)/1.2)))}.hud{height:40px}.big{min-height:41px}#intro{gap:7px}.jumps{gap:8px}.box{padding:10px}#how{font-size:12px;gap:6px}#how canvas{width:20px}.bottom{padding-top:3px}.key{border-radius:9px}.hop{width:64px}}
+@media(min-height:641px) and (max-height:759px){#intro{gap:5px}.big.start{min-height:43px}}
+@media(max-height:640px) and (orientation:portrait){main{--panel:127px;gap:6px;--size:min(100%,max(226px,calc((var(--avail) - 220px)/1.2)))}.hud{height:40px}.big{min-height:41px}#intro{gap:4px}#intro p{display:none}.modes button{height:36px}.jumps{gap:8px;min-width:70px}.padName{top:8%}.padHint{bottom:8%}.box{padding:10px}#how{font-size:12px;gap:6px}#how canvas{width:20px}.bottom{padding-top:3px}.key{border-radius:9px}.hop{width:64px}}
 @media(orientation:landscape) and (max-height:670px){
 main{--size:min(52vw,calc((var(--avail) - 41px)/1.2));--panel:min(50vh,175px);width:min(100%,calc(var(--size) + 330px));grid-template-columns:var(--size) 1fr;grid-template-rows:auto 1fr;gap:4px 18px}
 nav,.bottom{width:100%}.cabinet{grid-column:1;grid-row:1/3}.bottom,nav{grid-column:2}nav{align-self:start;margin-top:7px}.bottom{align-self:center}
 .hud{height:37px;padding:3px 4%}.hud small{font-size:8px}.hud b{font-size:14px}#hearts{width:42px;height:14px}
-#intro{gap:14px}.dpad{max-width:57%}.hop{width:clamp(57px,14vw,76px)}.jumps{min-width:68px}.box{padding:9px}.key{border-radius:9px}#how{font-size:11px;gap:4px;margin:7px 0}#how canvas{width:20px}#action{min-height:35px}.back{font-size:12px}nav{gap:4px}.tool{min-width:32px;height:32px}
+#intro{gap:5px}.modes button{height:32px;font-size:12px}.dpad{max-width:57%}.hop{width:clamp(57px,14vw,76px)}.jumps{min-width:68px}.box{padding:9px}.key{border-radius:9px}#how{font-size:11px;gap:4px;margin:7px 0}#how canvas{width:20px}#action{min-height:35px}.back{font-size:12px}nav{gap:4px}.tool{min-width:32px;height:32px}
 }
 @media (min-height:850px) and (min-width:600px){main{gap:12px;--size:min(100%,500px,calc((var(--avail) - var(--panel) - 112px)/1.21))}}
+@media (max-height:300px) and (orientation:landscape){#intro p{display:none}.big{min-height:38px}.modes button{height:31px}}
 @media (hover:hover){.big:hover,.hop:hover:not(:disabled),.tool:hover:not(:disabled),.key:hover{filter:brightness(1.09)}.back:hover{color:#fff}}
 </style>
 </head>
@@ -97,14 +122,14 @@ nav,.bottom{width:100%}.cabinet{grid-column:1;grid-row:1/3}.bottom,nav{grid-colu
 <div><small>LIFE</small><canvas id="hearts" width="53" height="17" role="img" aria-label="残り3ライフ"></canvas></div>
 </div>
 <div class="board">
-<canvas id="field" width="660" height="660" aria-label="星を集める宇宙の迷路。スワイプか方向キーで移動します。">ゲームを遊ぶにはCanvas対応ブラウザが必要です。</canvas>
+<canvas id="field" width="660" height="660" aria-label="星を集める宇宙の迷路。下の操作エリアかスワイプ、方向キーで移動します。">ゲームを遊ぶにはCanvas対応ブラウザが必要です。</canvas>
 </div>
 <div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="heading" aria-describedby="message" hidden>
 <div class="box">
 <h2 id="heading"></h2>
 <p id="message"></p>
 <ul id="how" hidden>
-<li><canvas width="24" height="24" aria-hidden="true"></canvas><span>スワイプか方向ボタンで移動。曲がり角の手前で次の方向を入力できます。</span></li>
+<li><canvas width="24" height="24" aria-hidden="true"></canvas><span id="howMove"></span></li>
 <li><canvas width="24" height="24" aria-hidden="true"></canvas><span>星を全部集めるとクリア。全5面で、クリアごとにライフが1つ回復します。</span></li>
 <li><canvas width="24" height="24" aria-hidden="true"></canvas><span>敵に触れるとライフが減ります。<strong>HOP</strong>か迷路をタップすると約1秒間すり抜けられます。</span></li>
 <li><canvas width="24" height="24" aria-hidden="true"></canvas><span>水色のクリスタルを取ると、4秒間、敵が止まって通り抜けられます。</span></li>
@@ -116,12 +141,23 @@ nav,.bottom{width:100%}.cabinet{grid-column:1;grid-row:1/3}.bottom,nav{grid-colu
 </div>
 <div class="bottom">
 <div id="intro">
-<p>ウサギを動かして、<b>星</b>をぜんぶ集めよう！</p>
+<p><span id="goal">ウサギを動かして、</span><b>星</b>をぜんぶ集めよう！</p>
+<div class="modes" role="group" aria-label="操作方法">
+<button id="follow" aria-pressed="true">なぞり移動</button>
+<button id="cruise" aria-pressed="false">自動前進</button>
+<button id="buttons" aria-pressed="false">十字キー</button>
+</div>
 <button id="start" class="big start">スタート</button>
 <div class="record">BEST <b id="best">000000</b></div>
 </div>
 <div id="controller" hidden>
-<div class="dpad" role="group" aria-label="移動">
+<div id="track" class="track" role="group" aria-label="移動用の操作エリア。好きな場所から上下左右になぞります。">
+<span class="padName" id="padName">ここをなぞる</span>
+<span class="compass" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="padHint" id="padHint">上下左右になぞる</span>
+<span id="dot" aria-hidden="true"></span>
+</div>
+<div class="dpad" role="group" aria-label="移動" hidden>
 <button class="key" data-dir="0" aria-label="上"></button>
 <button class="key" data-dir="3" aria-label="左"></button>
 <button class="key" data-dir="1" aria-label="右"></button>
@@ -407,6 +443,8 @@ const padded=s=>String(s).padStart(6,'0');
 let level,grid,n,paths,stars,ices,total,spawn,nests,hero,enemies,terrain,world,score=0,lives=3;
 let best=Math.max(0,Number.parseInt(read('best',0),10)||0);
 let phase='title',previous='title',pending=-1,heading=1,hopRemaining=0,cooldown=0,freeze=0,shield=0,stun=0,elapsed=0,particles=[],age=0;
+// null = continuous movement. The follow pad supplies travel in maze tiles.
+let travel=null;
 const hopLength=1.15,hopCharge=4.5;
 let soundOn=read('audio','on')==='on',audio=null;
 function audioReady(){
@@ -451,7 +489,7 @@ function addPoints(pts){
 function makeActor(cell){return {cell,dir:-1,p:0,x:cell%n,y:Math.floor(cell/n)}}
 function respawn(){
   hero=makeActor(spawn);enemies=nests.map(makeActor);
-  pending=-1;heading=1;freeze=cooldown=hopRemaining=stun=0;shield=1.6;
+  travel=null;pending=-1;heading=1;freeze=cooldown=hopRemaining=stun=0;shield=1.6;
   particles=[];phase='ready';
 }
 function loadStage(i){
@@ -501,17 +539,25 @@ function place(a){
   a.x=a.cell%n+(dx[a.dir]||0)*a.p;
   a.y=Math.floor(a.cell/n)+(dy[a.dir]||0)*a.p;
 }
-function steer(dir){
+function steer(dir,amount=null){
   if(phase==='ready'){
     if(paths[hero.cell][dir]<0)return;
     phase='play';
   }
   if(phase!=='play')return;
+  if(amount===null)travel=null;
+  else{
+    // Bound the lead of fast strokes. The regular physics loop enforces
+    // collision checks and collects each star even on a fast flick.
+    const intent=pending>=0?pending:hero.dir;
+    const reversing=intent>=0&&dir===op(intent);
+    travel=Math.min(1.25,(reversing ? 0 : travel||0)+amount);
+  }
   pending=dir;
   if(dir%2===1)heading=dir;
   if(hero.p>0 && dir===op(hero.dir)){
     hero.cell=paths[hero.cell][hero.dir];hero.dir=dir;hero.p=1-hero.p;pending=-1;
-  }else if(hero.p>0 && hero.p<.26 && dir%2!==hero.dir%2 && paths[hero.cell][dir]>=0){
+  }else if(hero.p>0 && hero.p<(amount===null ? .26 : .36) && dir%2!==hero.dir%2 && paths[hero.cell][dir]>=0){
     hero.p=0;place(hero);
   }
 }
@@ -550,7 +596,7 @@ function enemyChoice(a,id){
   return dir;
 }
 function advance(a,amount,decide){
-  while(amount>0){
+  while(amount>1e-9){
     if(a.p===0){
       a.dir=decide(a);
       if(a.dir<0)return;
@@ -567,7 +613,7 @@ function advance(a,amount,decide){
 function collide(){
   if(phase!=='play'||shield>0||freeze>0||hopRemaining>0)return;
   if(!enemies.some(a=>(a.x-hero.x)**2+(a.y-hero.y)**2<.50))return;
-  lives--;hud();stun=.86;phase='hit';chirp([310,233,155,98],.14,'triangle');
+  clearInputs();lives--;hud();stun=.86;phase='hit';chirp([310,233,155,98],.14,'triangle');
   burst(hero.x,hero.y,['#ff6485','#fff3b9','#ffffff'],22);
 }
 function step(t){
@@ -585,7 +631,14 @@ function step(t){
   cooldown=Math.max(0,cooldown-t);
   freeze=Math.max(0,freeze-t);
   hopRemaining=Math.max(0,hopRemaining-t);
-  advance(hero,t*(4.45+level*.15),choice);
+  if(travel===null)advance(hero,t*(4.45+level*.15),choice);
+  else if(travel>0){
+    // Catch up to a brisk drag in a few frames and settle at low speed.
+    const speed=Math.min(13,Math.max(7.5+level*.15,travel*42));
+    const dist=Math.min(travel,t*speed);
+    advance(hero,dist,choice);
+    travel=hero.dir<0?0:Math.max(0,travel-dist);
+  }
   if(phase!=='play')return;
   if(!freeze)enemies.forEach((a,id)=>advance(a,t*(2.1+level*.33+.16*(id%2)),b=>enemyChoice(b,id)));
   collide();
@@ -675,7 +728,7 @@ function syncControls(){
   $('hop').disabled=phase!=='play'||cooldown>0;
   const label = cooldown>0?Math.ceil(cooldown)+'s':'HOP';
   if($('hop').textContent!==label)$('hop').textContent=label;
-  const status=phase==='ready'?'方向を入力':phase==='hit'?'ミス！':phase!=='play'?'':freeze?'氷結 '+Math.ceil(freeze)+'秒':hopRemaining?'ホップ中':cooldown?'充電中':'すり抜け';
+  const status=phase==='ready'?(mode==='buttons'?'方向を入力':'すり抜け'):phase==='hit'?'ミス！':phase!=='play'?'':freeze?'氷結 '+Math.ceil(freeze)+'秒':hopRemaining?'ホップ中':cooldown?'充電中':'すり抜け';
   if($('status').textContent!==status)$('status').textContent=status;
 }
 function playFromStart(){
@@ -683,6 +736,7 @@ function playFromStart(){
 }
 let onConfirm=()=>{},focusReturn=null;
 function modal(title,desc,label,confirm,canExit=false){
+  clearInputs();
   if($('dialog').hidden) focusReturn=document.activeElement;
   $('heading').textContent=title;
   $('message').textContent=desc;$('message').hidden=!desc;
@@ -718,7 +772,7 @@ function suspend(help){
   if(phase!=='play'&&phase!=='ready'&&!(help&&phase==='title'))return;
   previous=phase;phase=help?'help':'pause';
   const resume=()=>{phase=previous;last=performance.now();syncControls()};
-  if(help)modal('あそび方',matchMedia('(pointer:fine)').matches?'矢印キーで移動・スペースでホップ':'','とじる',resume);
+  if(help)modal('あそび方',matchMedia('(pointer:fine)').matches?'矢印キーで自動前進・スペースでホップ':'迷路を直接スワイプしても自動で進みます。','とじる',resume);
   else modal('一時停止','ステージ '+(level+1)+'　スコア '+padded(score),'つづける',resume,true);
 }
 function confirmDialog(){
@@ -769,6 +823,90 @@ document.addEventListener('keydown',e=>{
 });
 const pad=document.querySelector('.dpad'),keys=[...pad.querySelectorAll('.key')];
 let held=null,lastDir=-1,swipe=null;
+// An arbitrary point on the pad is the origin. Each accepted movement becomes
+// the origin for the next one, so an L-shaped stroke never has to recenter.
+const track=$('track'),dot=$('dot'),modes=['follow','cruise','buttons'];
+let mode='follow',drag=null;
+function chooseMode(m){
+  mode=modes.includes(m)?m:'follow';
+  for(const id of modes)$(id).setAttribute('aria-pressed',String(mode===id));
+  pad.hidden=mode!=='buttons';track.hidden=!pad.hidden;
+  $('goal').textContent=({follow:'なぞって移動、',cruise:'指を離しても前進！',buttons:'十字キーで移動、'})[mode];
+  $('padHint').textContent=mode==='follow'?'指を止めると停止':'指を離しても前進';
+  $('howMove').textContent=({
+    follow:'下の操作エリアを上下左右になぞると、指の動きに合わせて移動。指を止めるとウサギも止まります。',
+    cruise:'下の操作エリアを短くなぞると、指を離してもそのまま進みます。指を置いたまま向きを変えられます。',
+    buttons:'十字キーで移動。ボタンを離しても進みます。'
+  })[mode]+' 曲がる方向は少し手前で入力できます。';
+}
+for(const id of modes)$(id).onclick=()=>{
+  if(phase!=='title')return;
+  chooseMode(id);save('mode',id);
+};
+function dotAt(x,y){
+  const r=drag.rect;
+  dot.style.left=Math.max(18,Math.min(r.width-18,x-r.left))+'px';
+  dot.style.top=Math.max(18,Math.min(r.height-18,y-r.top))+'px';
+}
+function clearTrack(){
+  if(!drag)return;
+  drag=null;
+  track.classList.remove('tracking');
+  dot.style.left=dot.style.top='50%';
+  delete dot.dataset.move;
+  $('padName').textContent='ここをなぞる';
+}
+function clearInputs(){
+  clearTrack();clearPad();swipe=null;
+  if(travel!==null){travel=0;pending=-1}
+}
+track.onpointerdown=e=>{
+  if(drag||swipe||e.button!==0||track.hidden||(phase!=='ready'&&phase!=='play'))return;
+  e.preventDefault();audioReady();
+  const rect=track.getBoundingClientRect();
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:-1,rect};
+  try{track.setPointerCapture(e.pointerId)}catch{}
+  track.classList.add('tracking');
+  dotAt(e.clientX,e.clientY);
+};
+function trackMove(e){
+  if(!drag||e.pointerId!==drag.id||(phase!=='ready'&&phase!=='play'))return;
+  dotAt(e.clientX,e.clientY);
+  const x=e.clientX-drag.x,y=e.clientY-drag.y,ax=Math.abs(x),ay=Math.abs(y);
+  const old=drag.dir;
+  // Keep the established axis around the diagonal. A few pixels of hand
+  // tremor must not start the clock, make a U-turn, or erase a queued turn.
+  let vertical=ay>ax;
+  if(old!==-1&&Math.max(ax,ay)<1.35*Math.min(ax,ay))vertical=old%2===0;
+  const dir=vertical?(y>0?2:0):(x>0?1:3);
+  const pixels=vertical?ay:ax;
+  if(pixels<(dir===old?2.5:old<0?5:6))return;
+  drag.x=e.clientX;drag.y=e.clientY;drag.dir=dir;
+  if(dir!==old){
+    dot.dataset.move=String(dir);dot.style.setProperty('--turn',(dir*90-45)+'deg');
+    $('padName').textContent=['↑ 上','→ 右','↓ 下','← 左'][dir];
+  }
+  if(mode==='follow'){
+    // Give the shorter vertical axis a little more gain.
+    const unit=Math.max(13,Math.min(23,drag.rect.width/(n*1.1)));
+    steer(dir,pixels/(vertical?unit*.78:unit));syncControls();
+  }else if(dir!==old)direction(dir);
+}
+track.onpointermove=trackMove;
+track.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  trackMove(e);
+  if(drag.dir>=0&&travel!==null){
+    // Finish a nearly complete step on release, without coasting down the lane.
+    const end=hero.p+travel;
+    const gap=Math.ceil(end)-end;
+    if(gap<.28)travel+=gap;
+  }
+  clearTrack();
+};
+track.onpointercancel=track.onlostpointercapture=e=>{
+  if(e.pointerId===drag?.id)clearInputs();
+};
 function padMove(e){
   const r=pad.getBoundingClientRect();
   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -781,7 +919,7 @@ function clearPad(){
   held=null;lastDir=-1;keys.forEach(k=>k.classList.remove('active'));
 }
 pad.onpointerdown=e=>{
-  if(held!==null||e.button!==0)return;
+  if(swipe||pad.hidden||held!==null||e.button!==0||(phase!=='ready'&&phase!=='play'))return;
   e.preventDefault();held=e.pointerId;pad.setPointerCapture(held);padMove(e);
 };
 pad.onpointermove=e=>{if(held===e.pointerId)padMove(e)};
@@ -790,7 +928,7 @@ keys.forEach(k=>k.onclick=e=>{if(e.detail===0)direction(+k.dataset.dir)});
 $('hop').onpointerdown=e=>{if(e.button===0){e.preventDefault();jump()}};
 $('hop').onclick=e=>{if(!e.detail)jump()};
 field.onpointerdown=e=>{
-  if(swipe||e.button!==0)return;
+  if(swipe||drag||held!==null||e.button!==0||!$('dialog').hidden)return;
   e.preventDefault();audioReady();field.setPointerCapture(e.pointerId);
   swipe={id:e.pointerId,x:e.clientX,y:e.clientY,dir:-1};
 };
@@ -812,14 +950,14 @@ field.onpointerup=e=>{
 field.onlostpointercapture=field.onpointercancel=e=>{if(e.pointerId===swipe?.id)swipe=null};
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('a'))e.preventDefault()});
 function background(){
-  clearPad();swipe=null;
+  clearInputs();
   if(phase==='play')suspend(false);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)background()});
 window.addEventListener('pagehide',background);
 window.addEventListener('blur',background);
 function setup(){
-  headerArt();speakerIcon();
+  chooseMode(read('mode','follow'));headerArt();speakerIcon();
   document.querySelectorAll('#how canvas').forEach((item,i)=>{
     const c=item.getContext('2d');c.imageSmoothingEnabled=false;
     const img=[bunny,star,bots[0],ice][i];c.drawImage(img,Math.round(12-img.width/2),Math.round(12-img.height/2));
