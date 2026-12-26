@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b172c">
+<meta name="description" content="マインスイーパーをスマホやPCで。数字を手がかりに地雷を避け、安全なマスをすべて開くパズル。初級・中級・上級の3段階。">
+<link rel="canonical" href="https://kmitsuyama.github.io/donguri/minesweeper/">
+<title>マインスイーパー｜IC LAND ミツヤマ３</title>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#f2f7ff;--pale:#b9cde1;--gold:#ffda62;--mint:#74f6dc;
+  --top:max(8px,env(safe-area-inset-top));--bottom:max(10px,env(safe-area-inset-bottom));
+  --vh:calc(100vh - var(--top) - var(--bottom));
+}
+@supports(height:100dvh){:root{--vh:calc(100dvh - var(--top) - var(--bottom))}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:calc(var(--vh) + var(--top) + var(--bottom));display:grid;place-items:center;grid-template-columns:minmax(0,1fr);margin:0;padding:var(--top) max(10px,env(safe-area-inset-right)) var(--bottom) max(10px,env(safe-area-inset-left));background:radial-gradient(circle,#6a96c622 1px,transparent 1.2px) center/22px 22px,radial-gradient(ellipse at 50% 20%,#194569 0%,#102640 37%,#0a152a 79%);color:var(--ink);font:650 14px/1.4 system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overscroll-behavior:none}
+main{--ratio:1.223;--inset:12px;--base:303px;--least:314px;width:min(100%,clamp(var(--least),calc((var(--vh) - var(--base))/var(--ratio)),462px));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+main[data-level="1"]{--ratio:1.423;--least:326px}
+main[data-level="2"]{--ratio:1.473;--least:344px}
+button,a{border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #ffdf68;outline-offset:2px;z-index:2}
+[hidden]{display:none!important}
+img{image-rendering:pixelated;pointer-events:none;-webkit-user-drag:none}
+nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.back{margin-right:auto;gap:3px;min-height:36px;font-size:13px;color:#d3e5fa}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.tool{height:35px;min-width:38px;border:1px solid #516b8c;border-radius:10px;background:#192e49;color:#dfedff;gap:5px;font-size:13px;box-shadow:0 2px #08132b}
+.tool:active,#reset:active,.choices button:active{transform:translateY(2px);box-shadow:none}
+#help{padding:0 10px}
+#help span{font:bold 12px/15px sans-serif;width:17px;border:1.5px solid;border-radius:50%}
+#audio[aria-pressed=true] .soundOff,#audio[aria-pressed=false] .soundOn{display:none}
+#audio[aria-pressed=false]{color:#8faac8}
+.cabinet{background:linear-gradient(155deg,#243e5f,#152a45 65%);border-radius:20px;border:1px solid #6585a5;overflow:hidden;box-shadow:0 5px 0 #081325,0 18px 40px #03091b77}
+h1{margin:0;position:relative;border-bottom:2px solid #09182d}
+h1 img{display:block;width:100%;height:auto}
+h1 span{position:absolute;bottom:15%;left:0;right:0;text-align:center;color:#fffee6;font-weight:950;font-size:clamp(11px,3vw,14px);letter-spacing:.15em;line-height:1.1;text-shadow:0 2px 0 #101a36,0 0 4px #101a36}
+.inner{padding:var(--inset) var(--inset) calc(var(--inset) + 5px)}
+.levels,#tools{display:grid;border-radius:12px;gap:4px;padding:4px;background:#091b31;box-shadow:inset 0 2px 4px #07162e,0 1px #ffffff1f}
+.levels{grid-template-columns:repeat(3,1fr)}
+.levels button{line-height:1.1;gap:6px;border-radius:9px;min-height:35px;font-weight:800;color:#b6cae0}
+.levels small{font:700 11px/1 ui-monospace,monospace;opacity:.88}
+.levels button[aria-pressed=true]{background:linear-gradient(#4a6687,#354f71);box-shadow:inset 0 0 0 1px #6684aa,inset 0 2px #6a86a8;color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 0 12px}
+.metrics>div{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.metrics>div+div{border-left:1px solid #59718f70}
+.metrics img{width:clamp(21px,6.5vw,29px)}
+.metrics small{display:block;color:#bbd1ea;font-size:10.5px;letter-spacing:.04em;line-height:1.15}
+.metrics b{display:block;margin-top:3px;font:900 clamp(16px,4.4vw,20px)/1 ui-monospace,Menlo,'Courier New',monospace;letter-spacing:.015em}
+#time{color:var(--mint)}#best{color:var(--gold)}
+.frame{padding:5px;background:#0b1d33;border-radius:13px;box-shadow:0 1px 0 #647b9e,0 -1px 0 #0a1424,inset 0 3px 7px #040919c4;container-type:inline-size}
+#grid{--cols:9;--rows:9;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));width:100%;aspect-ratio:var(--cols)/var(--rows);background:#1b435b;border-radius:8px;overflow:hidden;position:relative;touch-action:manipulation}
+.cell{position:relative;min-width:0;min-height:0;border-radius:4px;background:#48bec1;border:1px solid #155269;box-shadow:inset 0 -4px #218a9d,inset 0 3px #8be5d9,inset 2px 0 #62cfcb,inset -2px 0 #30a4b0;outline-offset:-3px;isolation:isolate;font:bold 18px/1 'Arial',sans-serif;color:#152a45}
+.cell.alt{background-color:#41b5bc;box-shadow:inset 0 -4px #208597,inset 0 3px #78ddd6,inset 2px 0 #58c6c6,inset -2px 0 #2ea0a9}
+@supports(width:1cqw){.cell{font-size:calc(62cqw / var(--cols))}}
+.cell:focus-visible{outline-offset:-3px;outline-color:#fff5a0}
+.cell.open,.cell.mine,.cell.miss{background:#feefd1;border:0;border-radius:0;box-shadow:inset 0 0 0 .5px #cdbe9f}
+.cell.open.alt{background:#f7e6c9}
+.cell[data-n="1"]{color:#1854bd}
+.cell[data-n="2"]{color:#08704d}
+.cell[data-n="3"]{color:#c0383f}
+.cell[data-n="4"]{color:#5a3da1}
+.cell[data-n="5"]{color:#8d223a}
+.cell[data-n="6"]{color:#006377}
+.cell[data-n="7"]{color:#1b2037}
+.cell[data-n="8"]{color:#64544b}
+.cell.mark:after,.cell.mine:after{content:"";position:absolute;inset:6% 9% 13%;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADDSURBVDiNY2CgEmDEJiggY/r//Vp+BgYGBgbB4I8MH56cxqqOKIPwacJmME6bYIa9L7dGERfsPIrVYBb8DsYE70vtUA3uPsTAwMDAQNigZddRuB9/s2NVxkSqi3ABqhlE0GsP3jCj8F/8Z8aqjqBBCiJ/UQ16TaaLBB+/Q+Fv5+Ai3aD39yYzCCrloiRATxkGrImVqHQES5wfnpxmxJVdMAQJZQ8GHFkEq4tSswuxGjB7aj9Ow+EmE+MSfC6jWoKkGgAA/pQ6qJDz69sAAAAASUVORK5CYII=") center/contain no-repeat;image-rendering:pixelated}
+.cell.mine{background:#f4c1a7}
+.cell.mine:after{inset:6%;background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAGcSURBVEiJzZQvTAJRHMc/jzkzUTeCDgLlZIoE3Qw6KEy7szqL2WqRYGFuWqxKsWhTDMcwGAzMoRAwQGOTBkYY2xngzvvz7jhOg99yd7937/v5/d7vvScIIK2e0QCEogojdrQ0iuVrAkAblDSAmSAAC+xuVQNg+3j0vZYbgWbTAiAUxFQoqhCKKvSspeDx2K8rgJ/sLe8vo6dwmeJQOJKSZts916zG97kxYIDI14RnBW6mfqQ3W1pBOJLSovGkL6PWxyvdxx24vrUYGzvNy3wjsyk1fVafHJBeu2LxkgJ08739Aw53V4z4wuK6awWRWMIVgnmbTrMsZrWb7wBE40lpzxxNflAvAfgCEh6Z2yF6JXaF+EX2doisCmEGpLNZAK4uTgOD+sOhpRe+r4pOo0CnUZgYs8vSg1KxaDTtrxTosvtXAP+36c2ZZ0xZ3qJeLcsBvXZFtMDYqvMxBYDPZt34ce7kzTFZFrOfZscSuR2YSapXy/SHQ0dcehcxPjh6JbrMFdll3/9SgAziR27mUsC0EC9zV4AZ5DXuZazrG5D3tF5m3l14AAAAAElFTkSuQmCC")}
+.cell.blast{background:#ff5b49;box-shadow:inset 0 0 0 2px #c63736}
+.cell.miss:before{content:"";position:absolute;width:105%;height:3px;background:#ed2644;transform:rotate(-45deg);z-index:1;box-shadow:0 0 0 1px #ffedd6}
+#grid:not(.finished) .cell.held:not(.open){filter:brightness(1.2);box-shadow:inset 0 0 0 3px #ffe98b}
+@media (hover:hover){#grid:not(.finished) .cell:not(.open):hover{filter:brightness(1.14)}.tool:hover,.levels button:hover,#reset:hover,#tools button:hover{filter:brightness(1.15)}}
+@keyframes unveil{from{filter:brightness(1.26)}to{filter:brightness(1)}}
+@keyframes pop{from{transform:translateY(-15%) scale(.72)}to{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){.cell.open{animation:unveil .22s ease-out}.cell.mark:after{animation:pop .15s ease-out}}
+#message{display:flex;justify-content:center;align-items:center;text-align:center;min-height:39px;font-size:clamp(12px,3.3vw,14px);font-weight:750;color:#dceeff;line-height:1.25}
+main[data-flag=true] #message,#message[data-state=won]{color:#ffdd75}
+#message[data-state=lost]{color:#ffb6a7}
+.controls{display:flex;align-items:stretch;gap:10px}
+#tools{flex:1;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px}
+#tools button{min-height:43px;border-radius:10px;font-weight:850;color:#d1e4fb;gap:8px;font-size:16px}
+#tools img{width:24px}
+#tools button[aria-pressed=true]{background:linear-gradient(#ffe983,#ffc54a);color:#38243a;box-shadow:inset 0 2px #fff2b4,0 3px #b56731}
+#tools #flag[aria-pressed=true]{background:linear-gradient(#ffbc8c,#ff8579);box-shadow:inset 0 2px #ffd3af,0 3px #be4a43}
+#reset,.choices button{gap:5px;min-height:44px;padding:0 12px;background:linear-gradient(#405b80,#304663);border:1px solid #597493;border-radius:12px;box-shadow:0 3px #0d1930;color:#f1f7ff;font-size:13px;font-weight:750}
+#reset{margin:2px 0}
+#reset svg{width:18px}
+main[data-end=true] #tools{display:none}
+main[data-end=true] #reset{margin:0;width:100%;height:51px;color:#38243a;background:linear-gradient(#ffeb93,#ffcb54);box-shadow:0 3px #bd6b36;font-size:16px}
+.hint{margin:17px 0 0;color:#b2c8df;text-align:center;font-size:12px;letter-spacing:.02em}
+dialog{width:min(350px,91%);max-height:88vh;max-height:88dvh;overflow:auto;background:linear-gradient(150deg,#26425e,#152a48);border:1px solid #6084a6;padding:20px;color:#f4f9ff;border-radius:18px;box-shadow:0 12px 45px #0006;overscroll-behavior:contain}
+dialog::backdrop{background:#041027bb}
+h2{font-size:21px;margin:0 0 12px;color:#ffde74}
+dialog p{margin:11px 0;line-height:1.65;font-size:14px}
+dialog strong{color:var(--mint)}
+#keys{color:#c5dbef;font-size:13px}
+.choices{display:flex;gap:10px;margin-top:17px}
+.choices button{flex:1;font-size:14px}
+#ok{color:#23223a;background:var(--gold);border-color:#ffef9a}
+@media(max-width:370px),(max-height:730px){
+  main{--inset:8px;--base:262px}
+  .levels button{font-size:13px;gap:4px;min-height:32px}
+  .levels small{font-size:10px}
+  .metrics{padding:8px 0 9px}.metrics>div{gap:5px}.metrics small{font-size:10px}.metrics b{font-size:16px}.metrics img{width:21px}
+  .controls{gap:7px}#reset{padding:0 9px}#tools button{gap:5px;min-height:39px;font-size:15px}#tools img{width:21px}
+  #message{min-height:34px}nav{margin-bottom:6px}.hint{font-size:11px;margin-top:12px}
+  h1 span{font-size:11px}
+  .cell,.cell.alt{box-shadow:inset 0 -3px #218a9d,inset 0 2px #86e4d8,inset 1px 0 #62cfcb,inset -1px 0 #30a4b0}
+}
+@media(max-height:620px){
+  .hint{display:none}
+  .inner{padding:6px 7px 9px}
+  #message{min-height:30px}
+  .metrics{padding:6px 0}
+  main{--base:209px;--least:280px}
+  main:not([data-level="0"]) h1{display:none}
+  main[data-level="1"],main[data-level="2"]{--base:201px}
+  main[data-level="1"]{--ratio:1.2;--least:296px}main[data-level="2"]{--ratio:1.25;--least:310px}
+}
+@media(max-width:350px){
+  #reset{padding:0 7px;font-size:12px}
+  #tools button{gap:3px;font-size:14px}
+}
+@media(min-height:621px) and (max-height:735px){
+  main:not([data-level="0"]){--least:314px;--base:225px}
+  main:not([data-level="0"]) .hint{display:none}
+  main:not([data-level="0"]) .metrics{padding:6px 0}
+  main:not([data-level="0"]) #message{min-height:30px}
+}
+@media(max-height:590px) and (orientation:portrait){
+  main:not([data-level="0"]) .metrics small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main:not([data-level="0"]) .metrics b{margin-top:0}
+  main:not([data-level="0"]) nav{margin-bottom:3px}
+  main:not([data-level="0"]) .levels button{min-height:29px}
+  main:not([data-level="0"]) #message{min-height:26px}
+  main:not([data-level="0"]) .inner{padding-top:3px}
+}
+
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="メニュー">
+    <a href="../" class="back" aria-label="ゲーム一覧へ戻る"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>ゲーム一覧へ</a>
+    <button id="audio" class="tool" aria-label="効果音" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/><path class="soundOn" d="M16 8q3 4 0 8m3-11q5 7 0 14"/><path class="soundOff" d="M16 9l6 6m0-6-6 6"/></svg></button>
+    <button id="help" class="tool" aria-label="遊び方"><span aria-hidden="true">?</span>遊び方</button>
+  </nav>
+  <div class="cabinet">
+    <h1><img alt="MINESWEEPER" src="data:image/png;base64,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" width="288" height="64"><span>マインスイーパー</span></h1>
+    <div class="inner">
+      <div class="levels" role="group" aria-label="難易度">
+        <button aria-pressed="true">初級 <small>9×9</small></button>
+        <button aria-pressed="false">中級 <small>10×12</small></button>
+        <button aria-pressed="false">上級 <small>12×15</small></button>
+      </div>
+      <div class="metrics">
+        <div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADDSURBVDiNY2CgEmDEJiggY/r//Vp+BgYGBgbB4I8MH56cxqqOKIPwacJmME6bYIa9L7dGERfsPIrVYBb8DsYE70vtUA3uPsTAwMDAQNigZddRuB9/s2NVxkSqi3ABqhlE0GsP3jCj8F/8Z8aqjqBBCiJ/UQ16TaaLBB+/Q+Fv5+Ai3aD39yYzCCrloiRATxkGrImVqHQES5wfnpxmxJVdMAQJZQ8GHFkEq4tSswuxGjB7aj9Ow+EmE+MSfC6jWoKkGgAA/pQ6qJDz69sAAAAASUVORK5CYII=" alt=""><div><small>残りの旗</small><b id="mines">10</b></div></div>
+        <div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADESURBVDiNY2TAA478+P8fXcyGg5ERm1omfAaRAqhmEAsuicr3X/9v/f4Np8aIMw//MzAwMKwwkWfEalDl+68Y4YJN/v7dNyjijNgULfJKwmcWQ9y2eQwMDAwM7YLccP0Ew+jGsRkMN47NIKQMYRCxrkFWgxwMtI81dIDsPQ2rDAx5+rkIm+14DTqy5SFJLkBXj5KObBdf+8/AwMBwb1ojXkOUsuoZGBgYGA7HahGfjogFGEUCzFWEALJrsBpEyEB0A6gOAAPyQ8ILWPMvAAAAAElFTkSuQmCC" alt=""><div><small>タイム</small><b id="time" role="timer">00:00</b></div></div>
+        <div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADeSURBVDiNY2CgEmBEF/j/YdJ/ojQK5KHoZaKqi/5vM0S4QkqEgUGrFcK+Vo2h4cOuuwwMDAwMAjr8CEO8zjOywDjKdeIMDAwMDHfn/CXKBXD1TS8ZGKjpNRqH0ct7DAzmRRD+yT4UDR8uQpSihxE8Cl91KMMNEzXEb/vr8wi2WMVdRgas6ehK6H+Gp+cgnK9oktxQWtqIgVFnNYpeDINQDF2njJI4GYPu4lSPN7CfX/zPwKBmzMCgZgxh4wGDNPrRwf8dmnj9wehxHUMf7Vz0bqIhUcWIUP55vDFONgAAxbg9aYWcPTsAAAAASUVORK5CYII=" alt=""><div><small>ベスト</small><b id="best">--:--</b></div></div>
+      </div>
+      <div class="frame">
+        <div id="grid" role="group" aria-label="地雷原"></div>
+      </div>
+      <div id="message" role="status" aria-live="polite">最初のひとマスは安全です</div>
+      <div class="controls">
+        <div id="tools" role="group" aria-label="タップしたときの操作">
+          <button id="dig" aria-pressed="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADVSURBVDiNY2CgEmBEFxCQMf2PTeGHJ6cx1CIDFmyC7x+fwhATlDWDW4DNUIIuOnsN1VBjLTOsrmTC51xksP/IVYb9R64y9Myaj1Uew6APT04zwjDMBciuwOV6vAGIrpgByasww2EW4vUarhjE5kWcBsEMebtCi2GR22+GRW6/8bocq0HIhmydd5GBgYGBIW4XK4qX0NViGITPEBgoSUtkuPv4NUNmbRdcjIVYQ5DTDLawYyLVEFyAkRxD0F304clpRrhB5LoEw2uUGILhNWSnkmIIVQEAZFV9RZB2XC0AAAAASUVORK5CYII=" alt="">開く</button>
+          <button id="flag" aria-pressed="false"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADDSURBVDiNY2CgEmDEJiggY/r//Vp+BgYGBgbB4I8MH56cxqqOKIPwacJmME6bYIa9L7dGERfsPIrVYBb8DsYE70vtUA3uPsTAwMDAQNigZddRuB9/s2NVxkSqi3ABqhlE0GsP3jCj8F/8Z8aqjqBBCiJ/UQ16TaaLBB+/Q+Fv5+Ai3aD39yYzCCrloiRATxkGrImVqHQES5wfnpxmxJVdMAQJZQ8GHFkEq4tSswuxGjB7aj9Ow+EmE+MSfC6jWoKkGgAA/pQ6qJDz69sAAAAASUVORK5CYII=" alt="">旗</button>
+        </div>
+        <button id="reset" aria-label="やり直す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.5 8.5 0 1 1 1.6 7M3 4v6h6"/></svg><span>やり直す</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="hint">長押し・右クリックでも旗を立てられます</p>
+</main>
+<dialog id="popup" aria-labelledby="title">
+  <h2 id="title">遊び方</h2>
+  <section id="guide">
+    <p><strong>地雷以外のマスをすべて開くとクリア！</strong></p>
+    <p>最初に開いたマスとその周囲には地雷がありません。数字は、斜めを含む周囲8マスの地雷の数です。</p>
+    <p>地雷がありそうなマスは<strong>長押し</strong>するか、<strong>「旗」</strong>を選んでタップ。もう一度同じ操作で外せます。旗が立っているマスは開きません。</p>
+    <p>数字と周囲の旗の数が同じなら、<strong>「開く」で数字をタップ</strong>すると周りをまとめて開けます。旗の位置が違うと地雷を開いてしまうのでご注意ください。</p>
+    <p id="keys">PCでは右クリックか F キーで旗、矢印キーで移動、Enter キーで決定できます。</p>
+  </section>
+  <p id="confirmText" hidden>今の盤面を終了します。よろしいですか？</p>
+  <div class="choices"><button id="cancel" hidden>つづける</button><button id="ok">とじる</button></div>
+</dialog>
+<script>
+'use strict';
+(()=>{
+const levels=[
+  {label:'初級',w:9,h:9,mines:10},
+  {label:'中級',w:10,h:12,mines:20},
+  {label:'上級',w:12,h:15,mines:36}
+];
+class Field {
+  constructor(level,random=Math.random){
+    this.level=level;
+    this.random=random;
+    const {w,h,mines}=levels[level];
+    this.w=w;this.h=h;this.mines=mines;
+    this.state='ready';this.flags=0;this.remaining=w*h-mines;this.blast=-1;
+    this.cells=Array.from({length:w*h},(_,i)=>{
+      const around=[],col=i%w,row=Math.floor(i/w);
+      for(let y=Math.max(row-1,0);y<=Math.min(row+1,h-1);y++){
+        for(let x=Math.max(col-1,0);x<=Math.min(col+1,w-1);x++){
+          if(x!==col||y!==row)around.push(y*w+x);
+        }
+      }
+      return {around,mine:false,flag:false,open:false,count:0};
+    });
+  }
+  plant(first){
+    // Place mines only after the first opening. Exclude the entire neighborhood.
+    const safe=new Set([first,...this.cells[first].around]);
+    const options=this.cells.map((_,i)=>i).filter(i=>!safe.has(i));
+    for(let k=0;k<this.mines;k++){
+      const ix=k+Math.floor(this.random()*(options.length-k));
+      [options[ix],options[k]]=[options[k],options[ix]];
+      const cell=this.cells[options[k]];
+      cell.mine=true;
+      for(const j of cell.around)this.cells[j].count++;
+    }
+    this.state='running';
+  }
+  get done(){return this.state==='won'||this.state==='lost'}
+  mark(i){
+    const cell=this.cells[i];
+    if(this.done||cell.open)return 'ignore';
+    if(!cell.flag&&this.flags===this.mines)return 'limit';
+    cell.flag=!cell.flag;
+    this.flags+=cell.flag?1:-1;
+    return cell.flag?'mark':'unmark';
+  }
+  open(i){
+    const cell=this.cells[i];
+    if(this.done||cell.flag)return 'ignore';
+    if(this.state==='ready')this.plant(i);
+    let queue=[i];
+    if(cell.open){
+      if(!cell.count)return 'ignore';
+      const near=cell.around;
+      if(near.filter(j=>this.cells[j].flag).length!==cell.count)return 'missing';
+      queue=near.filter(j=>!this.cells[j].open&&!this.cells[j].flag);
+      if(!queue.length)return 'ignore';
+    }
+    // Queue the openings instead of recursing, respecting flags even on empty tiles.
+    for(let k=0;k<queue.length;k++){
+      const j=queue[k],c=this.cells[j];
+      if(c.open||c.flag)continue;
+      if(c.mine){this.state='lost';this.blast=j;return 'lost'}
+      c.open=true;this.remaining--;
+      if(!c.count)queue.push(...c.around);
+    }
+    if(this.remaining===0){
+      this.state='won';
+      for(const c of this.cells)if(c.mine)c.flag=true;
+      this.flags=this.mines;
+      return 'won';
+    }
+    return 'opened';
+  }
+}
+
+const $=id=>document.getElementById(id);
+const main=document.querySelector('main'),grid=$('grid'),popup=$('popup');
+const tabs=Array.from(document.querySelectorAll('.levels button'));
+const key='icland.minesweeper.v1.';
+function read(k,otherwise){try{return localStorage.getItem(key+k)??otherwise}catch{return otherwise}}
+function save(k,value){try{localStorage.setItem(key+k,String(value))}catch{}}
+let game,buttons=[],flagging=false,started=null,timer=null,seconds=0,notice=null,focusCell=0;
+let sound=read('sound','1')==='1',ctx;
+function audioReady(){
+  if(!sound)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!ctx&&Audio)ctx=new Audio();
+    if(ctx?.state==='suspended')ctx.resume().catch(()=>{});
+  }catch{}
+}
+function effect(action){
+  if(!sound||!ctx||ctx.state!=='running')return;
+  const [start,end,duration]=({
+    mark:[480,910,.08],unmark:[550,230,.07],opened:[370,170,.055],lost:[160,36,.36],won:[510,1340,.28]
+  })[action]||[650,530,.04];
+  const t=ctx.currentTime,g=ctx.createGain(),o=ctx.createOscillator();
+  o.type=action==='lost'?'sawtooth':'sine';
+  o.frequency.setValueAtTime(start,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.07,t+.007);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01);
+}
+function format(t){
+  return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+function updateTime(){
+  seconds=started===null?0:Math.max(0,Math.floor((performance.now()-started)/1000));
+  const text=format(seconds);
+  if($('time').textContent!==text)$('time').textContent=text;
+}
+function stop(){clearInterval(timer);timer=null}
+function record(){
+  const stored=Number(read('best.'+game.level,-1));
+  return Number.isSafeInteger(stored)&&stored>=0?stored:Infinity;
+}
+function bestTime(){
+  const t=record();$('best').textContent=isFinite(t)?format(t):'--:--';
+}
+function hint(text){
+  clearTimeout(notice);
+  const msg=$('message');
+  msg.dataset.state=game.state;
+  msg.textContent=text||(flagging?'タップで旗を立てる・外す':game.state==='ready'?'最初のひとマスは安全です':'安全なマス　あと '+game.remaining+' マス');
+  if(text&&!game.done)notice=setTimeout(()=>hint(),1650);
+}
+function setTool(flag){
+  flagging=flag;main.dataset.flag=String(flag);
+  $('dig').setAttribute('aria-pressed',String(!flag));
+  $('flag').setAttribute('aria-pressed',String(flag));
+}
+function paint(){
+  $('mines').textContent=String(game.mines-game.flags).padStart(2,'0');
+  const lost=game.state==='lost';
+  game.cells.forEach((c,i)=>{
+    const b=buttons[i],x=i%game.w,y=Math.floor(i/game.w);
+    let css='cell'+((x+y)%2?' alt':''),name='未開封',text='';
+    if(c.open){
+      css+=' open';text=c.count?String(c.count):'';name=c.count?'周囲に地雷'+text+'個':'空白';
+      if(c.count)b.dataset.n=text;
+    }else if(c.flag){
+      css+=' mark';name='旗';
+      if(lost&&!c.mine){css+=' miss';name='間違った旗'}
+    }else if(lost&&c.mine){
+      css+=' mine';name='地雷';
+      if(i===game.blast){css+=' blast';name='踏んだ地雷'}
+    }
+    if(b.className!==css){
+      b.className=css;
+      b.textContent=text;
+      b.setAttribute('aria-label',(y+1)+'行'+(x+1)+'列、'+name);
+    }
+  });
+  grid.classList.toggle('finished',game.done);
+  main.dataset.end=String(game.done);
+}
+function finish(){
+  stop();updateTime();setTool(false);
+  let msg='地雷を踏みました　'+format(seconds);
+  if(game.state==='won'){
+    const newBest=seconds<record();
+    if(newBest){
+      save('best.'+game.level,seconds);
+      $('best').textContent=format(seconds);
+    }
+    msg='クリア！ '+format(seconds)+(newBest?'　ベスト更新！':'');
+  }
+  $('reset').querySelector('span').textContent='もう一度遊ぶ';
+  $('reset').setAttribute('aria-label','もう一度遊ぶ');
+  hint(msg);
+}
+function act(i,mark){
+  if(game.done||popup.open||!game.cells[i])return;
+  const ready=game.state==='ready';
+  if(!mark&&game.cells[i].flag){hint('旗を外してから開いてください');return}
+  const result=mark?game.mark(i):game.open(i);
+  if(result==='ignore')return;
+  if(result==='limit'){hint('旗を外すと、別のマスに立てられます');return}
+  if(result==='missing'){hint('周りの旗が数字と同じ数になると開けます');return}
+  if(ready&&game.state!=='ready'){
+    started=performance.now();timer=setInterval(updateTime,250);
+  }
+  paint();effect(result);
+  if(game.done)finish();else hint();
+}
+function tabStop(i){
+  buttons[focusCell].tabIndex=-1;
+  focusCell=i;buttons[i].tabIndex=0;
+}
+function newGame(level){
+  cancelPress();stop();started=null;updateTime();
+  game=new Field(level);
+  main.dataset.level=String(level);save('level',level);
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===level)));
+  grid.style.setProperty('--cols',game.w);grid.style.setProperty('--rows',game.h);
+  grid.setAttribute('aria-label',levels[level].label+'、横'+game.w+'、縦'+game.h+'、地雷'+game.mines+'個');
+  grid.replaceChildren();
+  focusCell=0;
+  buttons=game.cells.map((_,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.dataset.index=i;b.tabIndex=i===0?0:-1;
+    grid.appendChild(b);return b;
+  });
+  $('reset').querySelector('span').textContent='やり直す';
+  $('reset').setAttribute('aria-label','やり直す');
+  setTool(false);bestTime();paint();hint();
+}
+let change=null;
+function dialog(level=null){
+  cancelPress();change=level;
+  const help=level===null;
+  $('title').textContent=help?'遊び方':level===game.level?'最初からやり直しますか？':levels[level].label+'に変更しますか？';
+  $('guide').hidden=!help;$('confirmText').hidden=help;
+  $('cancel').hidden=help;$('ok').textContent=help?'とじる':level===game.level?'やり直す':'変更する';
+  popup.showModal();
+  $(help?'ok':'cancel').focus({preventScroll:true});
+}
+function requestLevel(level){
+  if(!game.done&&(game.state==='running'||game.flags))dialog(level);
+  else newGame(level);
+}
+$('ok').onclick=()=>{
+  popup.close();
+  if(change!==null)newGame(change);
+};
+$('cancel').onclick=()=>popup.close();
+$('help').onclick=()=>dialog();
+$('reset').onclick=()=>requestLevel(game.level);
+tabs.forEach((b,k)=>b.onclick=()=>{if(k!==game.level)requestLevel(k)});
+$('audio').setAttribute('aria-pressed',String(sound));
+$('audio').onclick=()=>{
+  sound=!sound;save('sound',sound?1:0);
+  $('audio').setAttribute('aria-pressed',String(sound));audioReady();effect('switch');
+};
+for(const id of ['dig','flag'])$(id).onclick=()=>{
+  if(game.done)return;cancelPress();audioReady();setTool(id==='flag');hint();effect('switch');
+};
+// Handle a press exactly once. The following synthetic click must not open a tile
+// that the same long press has just unflagged.
+let press=null;
+function cancelPress(){
+  if(!press)return;
+  clearTimeout(press.delay);
+  press.button.classList.remove('held');press=null;
+}
+function moved(e){
+  return Math.hypot(e.clientX-press.x,e.clientY-press.y)>11;
+}
+grid.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.cell');
+  if(!b||game.done||popup.open)return;
+  if(press){cancelPress();return}
+  if(e.isPrimary===false)return;
+  const i=Number(b.dataset.index);
+  if(e.button!==0&&e.button!==2)return;
+  audioReady();tabStop(i);
+  if(e.button===2){e.preventDefault();act(i,true);return}
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,button:b,i,held:false,flag:flagging};
+  b.classList.add('held');
+  try{b.setPointerCapture(e.pointerId)}catch{}
+  if(e.pointerType!=='mouse'&&!game.cells[i].open){
+    press.delay=setTimeout(()=>{
+      if(!press||press.id!==e.pointerId)return;
+      press.held=true;
+      b.classList.remove('held');
+      act(i,true);
+    },380);
+  }
+});
+grid.addEventListener('pointermove',e=>{
+  if(press?.id===e.pointerId&&moved(e))cancelPress();
+});
+grid.addEventListener('pointerup',e=>{
+  if(!press||e.pointerId!==press.id)return;
+  const {button,i,held,flag}=press;
+  const same=!moved(e)&&document.elementFromPoint(e.clientX,e.clientY)===button;
+  cancelPress();
+  if(same&&!held)act(i,flag);
+});
+for(const type of ['lostpointercapture','pointercancel'])grid.addEventListener(type,e=>{
+  if(press?.id===e.pointerId)cancelPress();
+});
+for(const type of ['contextmenu','selectstart','dragstart'])grid.addEventListener(type,e=>e.preventDefault());
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.cell');
+  if(b&&e.detail===0&&!e.pointerType){audioReady();act(+b.dataset.index,flagging)}
+});
+grid.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||!e.target.matches('.cell'))return;
+  const i=Number(e.target.dataset.index),x=i%game.w;
+  let next=i;
+  switch(e.key){
+    case 'ArrowLeft':if(x)next--;break;
+    case 'ArrowRight':if(x<game.w-1)next++;break;
+    case 'ArrowUp':if(i>=game.w)next-=game.w;break;
+    case 'ArrowDown':if(i+game.w<buttons.length)next+=game.w;break;
+    case 'f':case 'F':case 'Enter':case ' ':
+      e.preventDefault();if(!e.repeat){audioReady();act(i,e.key.toLowerCase()==='f'||flagging)}return;
+    default:return;
+  }
+  e.preventDefault();tabStop(next);buttons[next].focus();
+});
+window.addEventListener('blur',cancelPress);
+window.addEventListener('pagehide',cancelPress);
+document.addEventListener('visibilitychange',()=>{cancelPress();if(game.state==='running')updateTime()});
+const initial=Number(read('level','0'));
+newGame(Number.isInteger(initial)&&levels[initial]?initial:0);
+
+})();
+</script>
+</body>
+</html>
